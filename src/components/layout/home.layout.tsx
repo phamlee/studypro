@@ -1,11 +1,9 @@
-// import Link from "next/link";
-
-import HeaderMain from "../header/header.main";
+import { HeaderMainClient } from "../header/header.client";
 
 export default function HomeLayout({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
-      <HeaderMain />
+      <HeaderMainClient />
       {children}
     </div>
   );

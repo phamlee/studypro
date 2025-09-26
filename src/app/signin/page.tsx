@@ -1,44 +1,76 @@
 "use client";
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import UserService, { LoginPayload } from "@/services/api/auth.api";
-import { useDispatch } from "react-redux";
+import { useDispatch, useSelector } from "react-redux";
 import { clearUser, setUser } from "@/redux/authSlice";
 import SignLayout from "@/components/layout/sign.layout";
 import SingInForm from "@/components/formdata/signin.form";
 import { useRouter } from "next/navigation";
+import { ReduxState } from "@/store";
+import ReduxLayout from "@/components/layout/redux.layout";
 
-export default function SignIn() {
+function Content() {
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState("");
   const router = useRouter();
+  const fetchedRef = useRef(false);
+  const user = useSelector((state: ReduxState) => state.auth.user);
 
   const dispatch = useDispatch();
   useEffect(() => {
-    dispatch(clearUser());
-  }, [dispatch]);
+    if (!fetchedRef.current && user) {
+      fetchedRef.current = true;
 
-  const onSignIn = async ({ email, password }: LoginPayload) => {
-    if (!email || !password) return;
+      const fetchUser = async () => {
+        try {
+          await UserService.logOut();
+        } catch (err) {
+          console.error("Lỗi khi gọi API:", err);
+        }
+      };
+
+      fetchUser().finally(() => {
+        dispatch(clearUser());
+      });
+    }
+  }, [dispatch, user]);
+
+  const onSignIn = async ({ username, password }: LoginPayload) => {
+    if (!username || !password) return;
 
     try {
-      const signin = await UserService.login({ email, password });
+      const signin = await UserService.login({ username, password });
       if (!signin) return;
       if (signin.data) {
         dispatch(setUser(signin?.data));
       }
-      router.push("/");
+      router.push("/dashboard");
     } catch (error) {
       console.log("🚀 ~ onSignIn ~ error:", error);
     }
   };
 
   const handleSubmit = async ({ email, password }: { email: string; password: string }) => {
+    if (isLoading) return;
     setError("");
     setIsLoading(true);
 
     try {
-      await onSignIn({ email, password });
+      await onSignIn({ username: email, password });
+    } catch {
+      setError("Invalid email or password");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+  const signWithGoogle = async () => {
+    if (isLoading) return;
+    setError("");
+    setIsLoading(true);
+
+    try {
+      window.location.href = "http://localhost:3456/auth/user/google";
     } catch {
       setError("Invalid email or password");
     } finally {
@@ -73,7 +105,13 @@ export default function SignIn() {
         </div>
 
         <div className="grid grid-cols-2 gap-3">
-          <button className="w-full inline-flex justify-center py-3 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50 transition-colors">
+          <button
+            onClick={signWithGoogle}
+            disabled={isLoading}
+            className={`w-full inline-flex justify-center py-3 px-4 border border-gray-300 rounded-lg shadow-sm bg-white text-sm font-medium ${
+              isLoading ? "text-gray-500" : "text-blue-600"
+            } hover:bg-gray-50 transition-colors`}
+          >
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path
                 fill="currentColor"
@@ -103,5 +141,12 @@ export default function SignIn() {
         </div>
       </div>
     </SignLayout>
+  );
+}
+export default function SignIn() {
+  return (
+    <ReduxLayout>
+      <Content />
+    </ReduxLayout>
   );
 }

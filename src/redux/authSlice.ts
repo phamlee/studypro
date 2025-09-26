@@ -3,12 +3,13 @@ import { persistReducer } from "redux-persist";
 import storage from "redux-persist/lib/storage";
 
 export interface UserData {
-  id: string;
-  name: string;
+  username: string;
+  accessToken?: string;
+  _id: string;
+  image: string;
   email: string;
-  token?: string;
 }
-interface AuthState {
+export interface AuthState {
   user: UserData | null;
   token?: string;
 }
@@ -24,9 +25,9 @@ export const authSlice = createSlice({
   reducers: {
     reset: () => initialState,
     setUser: (state, action: PayloadAction<UserData>) => {
-      const { token, ...user } = action.payload;
+      const { accessToken, ...user } = action.payload;
       state.user = user;
-      state.token = token;
+      state.token = accessToken;
     },
     setAccessToken: (state, action: PayloadAction<string>) => {
       state.token = action.payload;

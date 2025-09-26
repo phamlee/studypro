@@ -3,7 +3,7 @@ import { METHOD_TYPE } from "@/constant";
 import { showNotificationError } from "@/components/notification/notificationFc";
 import ReduxService from "@/redux";
 import { BaseAPI } from "./BaseAPI";
-import { AxiosRequestConfig, CancelTokenSource } from "axios";
+import { AxiosRequestConfig, CancelTokenSource, isAxiosError } from "axios";
 import { store } from "@/store";
 import { clearUser, setAccessToken } from "@/redux/authSlice";
 
@@ -59,6 +59,7 @@ export default class APIService {
       url,
       headers: {},
     };
+    if (apiUrl.includes("auth")) config.withCredentials = true;
 
     if (cancelTokenHandlerObject) {
       config.cancelToken = cancelTokenHandlerObject[name].handleRequestCancellation().token;
@@ -89,6 +90,7 @@ export default class APIService {
         if (error.response.status === 403) {
           showNotificationError("Your session has expired. Please sign in again to continue");
         } else if (error.response.status === 401) {
+          if (apiUrl.includes("login") || apiUrl.includes("/auth")) throw error;
           const newToken = await refreshAccessToken();
           if (newToken) {
             // Retry request with new token
@@ -115,4 +117,14 @@ export default class APIService {
         throw error; // ✅ luôn throw error thay vì return false
       });
   }
+}
+
+export function getAxiosErrorMessage(err: unknown): string {
+  if (isAxiosError(err)) {
+    return err.response?.data?.message || err.message;
+  }
+  if (err instanceof Error) {
+    return err.message;
+  }
+  return "Unknown error";
 }

@@ -6,8 +6,10 @@ import Link from "next/link";
 import UserService, { SignupPayload } from "@/services/api/auth.api";
 import SignupForm from "@/components/formdata/signup.form";
 import SignLayout from "@/components/layout/sign.layout";
+import { getAxiosErrorMessage } from "@/services/api";
+import ReduxLayout from "@/components/layout/redux.layout";
 
-export default function SignUp() {
+function Content() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -30,8 +32,8 @@ export default function SignUp() {
     try {
       await new Promise((resolve) => setTimeout(resolve, 1500));
       await onSignUp(formData);
-    } catch {
-      setError("Failed to create account. Please try again.");
+    } catch (error) {
+      setError(getAxiosErrorMessage(error));
     } finally {
       setIsLoading(false);
     }
@@ -73,5 +75,12 @@ export default function SignUp() {
         </div>
       </div>
     </SignLayout>
+  );
+}
+export default function SignUp() {
+  return (
+    <ReduxLayout>
+      <Content />
+    </ReduxLayout>
   );
 }

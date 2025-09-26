@@ -11,7 +11,7 @@ interface TimerProps {
   onTimeUp?: () => void;
 }
 
-const Timer = forwardRef<TimerHandle, TimerProps>(({ duration, onTimeUp }, ref) => {
+const TimeOut = forwardRef<TimerHandle, TimerProps>(({ duration, onTimeUp }, ref) => {
   const [displayTime, setDisplayTime] = useState(0); // chỉ render cho Timer
   const timeElapsedRef = useRef(0);
 
@@ -47,5 +47,5 @@ const Timer = forwardRef<TimerHandle, TimerProps>(({ duration, onTimeUp }, ref) 
   );
 });
 
-Timer.displayName = "Timer";
-export default memo(Timer);
+TimeOut.displayName = "Time Out";
+export default memo(TimeOut);

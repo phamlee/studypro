@@ -1,21 +1,20 @@
-"use client";
-import React, { useState } from "react";
+import React from "react";
 import FooterMain from "../footer/footer.main";
-import { BookOpen, Trophy, Clock, Users, BarChart3, ArrowRight, CheckCircle, Star, Target, Zap, Calendar } from "lucide-react";
-import Link from "next/link";
-import { useSelector } from "react-redux";
-import { reduxState } from "@/store";
+import { BookOpen, Trophy, Clock, Users, CheckCircle, Star, Target, Zap, Calendar } from "lucide-react";
+import SubjectCard from "../card/subject.card";
+import AuthMenuGroup from "../menu/auth.group";
+import BannerEndHome from "../banner/banner-end.home";
 
-interface SubjectCard {
+export interface ISubjectCard {
   id: string;
   title: string;
   icon: React.ReactNode;
   examCount: number;
-  difficulty: "Beginner" | "Intermediate" | "Advanced";
+  difficulty: string;
   color: string;
 }
 
-const subjects: SubjectCard[] = [
+const subjects: ISubjectCard[] = [
   {
     id: "math",
     title: "Mathematics",
@@ -64,9 +63,6 @@ const recentExams = [
 ];
 
 export default function HomePage() {
-  const user = useSelector((state: reduxState) => state.auth.user);
-  const [activeSubject, setActiveSubject] = useState<string | null>(null);
-
   return (
     <div>
       <section className="py-20 px-4 sm:px-6 lg:px-8">
@@ -79,34 +75,7 @@ export default function HomePage() {
             Practice with thousands of exam questions, track your progress, and boost your performance with our intelligent study platform designed
             for student success.
           </p>
-          <div className="flex flex-col sm:flex-row justify-center gap-4 mb-12">
-            {!user ? (
-              <>
-                <Link
-                  href={"./quiz"}
-                  className="bg-blue-600 text-white px-8 py-4 rounded-xl hover:bg-blue-700 transition-all transform hover:scale-105 font-semibold text-lg shadow-lg hover:shadow-xl flex items-center justify-center space-x-2"
-                >
-                  <span>Start Free Practice</span>
-                  <ArrowRight className="w-5 h-5" />
-                </Link>
-                <Link
-                  href={"/signup"}
-                  className="bg-white text-gray-700 px-8 py-4 rounded-xl border-2 border-gray-200 hover:border-blue-300 transition-all font-semibold text-lg flex items-center justify-center space-x-2"
-                >
-                  <BarChart3 className="w-5 h-5" />
-                  <span>Join Free Today</span>
-                </Link>
-              </>
-            ) : (
-              <Link
-                href={"./quiz"}
-                className="bg-blue-600 text-white px-8 py-4 rounded-xl hover:bg-blue-700 transition-all transform hover:scale-105 font-semibold text-lg shadow-lg hover:shadow-xl flex items-center justify-center space-x-2"
-              >
-                <span>Start Practice</span>
-                <ArrowRight className="w-5 h-5" />
-              </Link>
-            )}
-          </div>
+          <AuthMenuGroup />
           Stats
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
             {stats.map((stat, index) => (
@@ -128,27 +97,7 @@ export default function HomePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {subjects.map((subject) => (
-              <div
-                key={subject.id}
-                className={`bg-gradient-to-br ${
-                  subject.color
-                } rounded-2xl p-6 text-white cursor-pointer transform transition-all hover:scale-105 hover:shadow-xl ${
-                  activeSubject === subject.id ? "scale-105 shadow-xl" : ""
-                }`}
-                onMouseEnter={() => setActiveSubject(subject.id)}
-                onMouseLeave={() => setActiveSubject(null)}
-              >
-                <div className="flex items-center justify-between mb-4">
-                  {subject.icon}
-                  <span className="text-sm bg-white/20 px-3 py-1 rounded-full font-medium">{subject.examCount} exams</span>
-                </div>
-                <h3 className="text-xl font-bold mb-2">{subject.title}</h3>
-                <p className="text-white/90 mb-4 font-medium">{subject.difficulty}</p>
-                <button className="w-full bg-white/20 text-white py-2 rounded-lg hover:bg-white/30 transition-colors font-medium flex items-center justify-center space-x-2">
-                  <span>Start Practice</span>
-                  <ArrowRight className="w-4 h-4" />
-                </button>
-              </div>
+              <SubjectCard key={subject.id.toString()} {...subject} />
             ))}
           </div>
         </div>
@@ -206,22 +155,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      {!user && (
-        <section className="py-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-blue-600 to-green-600">
-          <div className="max-w-4xl mx-auto text-center">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-6">Ready to Ace Your Next Exam?</h2>
-            <p className="text-xl text-blue-100 mb-8 leading-relaxed">
-              Join thousands of students who have improved their grades with our comprehensive practice platform.
-            </p>
-            <Link
-              href={"/signin"}
-              className="bg-white text-blue-600 px-10 py-4 rounded-xl font-bold text-lg hover:bg-gray-50 transition-all transform hover:scale-105 shadow-lg hover:shadow-xl"
-            >
-              Get Started Today - It&apos;s Free!
-            </Link>
-          </div>
-        </section>
-      )}
+      <BannerEndHome />
       <FooterMain />
     </div>
   );

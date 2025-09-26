@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { ArrowLeft, Brain } from "lucide-react";
 
-export default function SignHeader() {
+export default function SignHeader({ backLink }: { backLink?: string }) {
   return (
     <div className="text-center">
-      <Link href={"/"} className="inline-flex items-center space-x-2 text-blue-600 hover:text-gray-900 transition-colors mb-6">
+      <Link href={backLink || "/"} className="inline-flex items-center space-x-2 text-blue-600 hover:text-gray-900 transition-colors mb-6">
         <ArrowLeft className="w-5 h-5" />
-        <span>Back to Home</span>
+        <span>Back{!backLink && " to Home"}</span>
       </Link>
 
       <div className="flex justify-center mb-6">

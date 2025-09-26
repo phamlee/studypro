@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "dev:product": "next build --turbopack && next start",
     "build": "next build --turbopack",
     "start": "next start",
     "lint": "eslint"
@@ -20,7 +21,8 @@
     "react-redux": "^9.2.0",
     "react-toastify": "^11.0.5",
     "redux": "^5.0.1",
-    "redux-persist": "^6.0.0"
+    "redux-persist": "^6.0.0",
+    "redux-thunk": "^3.1.0"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3",

@@ -1,10 +1,9 @@
 import { createCancelTokenHandler } from "@/utils/utils";
 import APIService from "./index";
-import { METHOD_TYPE, Response } from "@/constant";
+import { METHOD_TYPE, ApiResponse } from "@/constant";
 import { UserData } from "@/redux/authSlice";
-import { responseLogin } from "@/fakedata";
 export interface LoginPayload {
-  email: string;
+  username: string;
   password: string;
 }
 export interface SignupPayload {
@@ -12,25 +11,37 @@ export interface SignupPayload {
   password: string;
   name: string;
 }
-const apiUrl = `/auth`;
+const authApiUrl = `/auth/user`;
+const userApi = "/user";
 const UserService = {
-  login(payload: LoginPayload): Promise<Response<UserData>> {
-    return responseLogin();
-    // return APIService.request<
-    //   string, // name type
-    //   Record<string, unknown>, // query type
-    //   LoginPayload, // body type
-    //   Response<UserData>
-    // >(METHOD_TYPE.POST, apiUrl + "/login", this.login.name, cancelTokenHandlerObject, {}, payload); // response type
+  login(payload: LoginPayload): Promise<ApiResponse<UserData>> {
+    return APIService.request<
+      string, // name type
+      Record<string, unknown>, // query type
+      LoginPayload, // body type
+      ApiResponse<UserData>
+    >(METHOD_TYPE.POST, authApiUrl + "/login", this.login.name, cancelTokenHandlerObject, {}, payload); // response type
   },
 
-  signup(payload: SignupPayload): Promise<Response<object>> {
+  signup(payload: SignupPayload): Promise<ApiResponse<object>> {
     return APIService.request<
       string, // name type
       Record<string, unknown>, // query type
       SignupPayload, // body type
-      Response<object>
-    >(METHOD_TYPE.POST, apiUrl + "/signup", this.signup.name, cancelTokenHandlerObject, {}, payload); // response type
+      ApiResponse<object>
+    >(METHOD_TYPE.POST, userApi + "/register", this.signup.name, cancelTokenHandlerObject, {}, payload); // response type
+  },
+
+  LogInGoogle() {
+    return APIService.request(METHOD_TYPE.GET, authApiUrl + "/google", this.LogInGoogle.name, cancelTokenHandlerObject);
+  },
+
+  getUserDetail(token: string): Promise<ApiResponse<UserData>> {
+    return APIService.request(METHOD_TYPE.GET, userApi, this.getUserDetail.name, cancelTokenHandlerObject, undefined, undefined, `Bearer ${token}`);
+  },
+
+  logOut() {
+    return APIService.request(METHOD_TYPE.POST, authApiUrl + "/logout", this.logOut.name, cancelTokenHandlerObject);
   },
 };
 
