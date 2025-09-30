@@ -7,9 +7,8 @@ import UserService, { SignupPayload } from "@/services/api/auth.api";
 import SignupForm from "@/components/formdata/signup.form";
 import SignLayout from "@/components/layout/sign.layout";
 import { getAxiosErrorMessage } from "@/services/api";
-import ReduxLayout from "@/components/layout/redux.layout";
 
-function Content() {
+export default function SignUp() {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -75,12 +74,5 @@ function Content() {
         </div>
       </div>
     </SignLayout>
-  );
-}
-export default function SignUp() {
-  return (
-    <ReduxLayout>
-      <Content />
-    </ReduxLayout>
   );
 }

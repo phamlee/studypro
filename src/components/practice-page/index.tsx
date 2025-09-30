@@ -1,10 +1,11 @@
 "use client";
 import React, { useState, useEffect, useRef, useCallback } from "react";
-import { CheckCircle, XCircle, BarChart3, ArrowLeft, ArrowRight, Flag, Target, Award, RefreshCw, BookOpen } from "lucide-react";
-import TimeCount, { TimerHandle } from "../time/timeCount";
-import CompletedPractice from "./completed-paractice";
+import { CheckCircle, XCircle, BarChart3, ArrowLeft, ArrowRight, Flag, Target } from "lucide-react";
+import { TimerHandle } from "../time/timeCount";
+import CompletedPractice from "./completed-practice";
+import PracticeHeader from "../header/practice.header";
 
-interface Question {
+export interface Question {
   id: number;
   question: string;
   options: string[];
@@ -116,11 +117,7 @@ const sampleQuestions: Question[] = [
   },
 ];
 
-interface PracticeTestProps {
-  onBack: () => void;
-}
-
-export default function PracticeTest({ onBack }: PracticeTestProps) {
+export default function PracticeTest() {
   const [currentQuestion, setCurrentQuestion] = useState(0);
   const [answers, setAnswers] = useState<Answer[]>([]);
   const [selectedAnswer, setSelectedAnswer] = useState<number | null>(null);
@@ -145,6 +142,7 @@ export default function PracticeTest({ onBack }: PracticeTestProps) {
   const handleTimeUp = useCallback(() => {
     console.log("⏰ Hết giờ, auto submit");
     handleSubmitTest();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const handleAnswerSelect = (answerIndex: number) => {
@@ -241,22 +239,7 @@ export default function PracticeTest({ onBack }: PracticeTestProps) {
       {/* Header */}
       <div className="bg-white shadow-sm border-b border-gray-100">
         <div className="max-w-6xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <button onClick={onBack} className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors">
-              <ArrowLeft className="w-5 h-5" />
-              <span className="font-medium">Back to Home</span>
-            </button>
-
-            <div className="flex items-center space-x-6">
-              <TimeCount ref={timerRef} duration={600} onTimeUp={handleTimeUp} />
-              <div className="flex items-center space-x-2 text-gray-600">
-                <BookOpen className="w-5 h-5" />
-                <span className="font-medium">
-                  {currentQuestion + 1} of {sampleQuestions.length}
-                </span>
-              </div>
-            </div>
-          </div>
+          <PracticeHeader timerRef={timerRef} handleTimeUp={handleTimeUp} currentQuestion={currentQuestion} sampleQuestions={sampleQuestions} />
         </div>
       </div>
 

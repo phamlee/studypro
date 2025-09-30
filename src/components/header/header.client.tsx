@@ -1,4 +1,4 @@
-import HeaderMain from "./header.main";
+import HeaderMain from "../menu/client-menu";
 
 export function HeaderMainClient() {
   return <HeaderMain />;

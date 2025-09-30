@@ -26,7 +26,7 @@ export default function CompletedPractice({
   timeElapsed = 0,
   sampleQuestions = [],
 }: CompletedPracticeProps) {
-  const unanswered = sampleQuestions.length - answers.length;
+  // const unanswered = sampleQuestions.length - answers.length;
   const score = Math.round((correctAnswers / sampleQuestions.length) * 100);
 
   const formatTime = (seconds: number) => {

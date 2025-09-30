@@ -4,9 +4,8 @@ import { ReduxState } from "@/store";
 import { ArrowRight, BarChart3 } from "lucide-react";
 import Link from "next/link";
 import { useSelector } from "react-redux";
-import ReduxLayout from "../layout/redux.layout";
 
-function Content() {
+export default function AuthMenuGroup() {
   const user = useSelector((state: ReduxState) => state.auth.user);
 
   return (
@@ -38,12 +37,5 @@ function Content() {
         </Link>
       )}
     </div>
-  );
-}
-export default function AuthMenuGroup() {
-  return (
-    <ReduxLayout>
-      <Content />
-    </ReduxLayout>
   );
 }

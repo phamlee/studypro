@@ -1,5 +1,4 @@
 "use client";
-import { TimerIcon } from "lucide-react";
 import { useEffect, useRef, useState, forwardRef, useImperativeHandle, memo } from "react";
 
 export interface TimerHandle {
@@ -41,7 +40,14 @@ const TimeOut = forwardRef<TimerHandle, TimerProps>(({ duration, onTimeUp }, ref
 
   return (
     <span className="font-mono text-lg text-red-600">
-      <TimerIcon className="inline mb-1 mr-1" size={16} />
+      <div
+        className="inline-block w-6 h-6 mr-2 mt-2"
+        style={{
+          WebkitMask: "url('/images/icons/clock.gif') no-repeat center",
+          WebkitMaskSize: "contain",
+          backgroundColor: "red",
+        }}
+      ></div>
       {formatTime(displayTime)}
     </span>
   );

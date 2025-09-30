@@ -15,7 +15,7 @@ export interface ApiResponse<T> {
   success: boolean;
   timestamp: string;
   path: string;
-  data: T;
+  data?: T;
   message?: string;
   code?: number;
 }
@@ -25,4 +25,9 @@ export interface ErrorResponse {
   errors?: string[]; // Danh sách lỗi chi tiết (nếu có)
   timestamp?: string; // Thời gian xảy ra lỗi
   path?: string; // Endpoint bị lỗi
+}
+
+export enum AllTypeDefault {
+  general = "general",
+  mixed = "mixed",
 }

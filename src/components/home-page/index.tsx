@@ -1,6 +1,6 @@
 import React from "react";
 import FooterMain from "../footer/footer.main";
-import { BookOpen, Trophy, Clock, Users, CheckCircle, Star, Target, Zap, Calendar } from "lucide-react";
+import { BookOpen, Trophy, Clock, Users, CheckCircle, Star, Target, Zap, Calendar, BarChart3 } from "lucide-react";
 import SubjectCard from "../card/subject.card";
 import AuthMenuGroup from "../menu/auth.group";
 import BannerEndHome from "../banner/banner-end.home";
@@ -76,7 +76,6 @@ export default function HomePage() {
             for student success.
           </p>
           <AuthMenuGroup />
-          Stats
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8 max-w-4xl mx-auto">
             {stats.map((stat, index) => (
               <div key={index} className="text-center">
@@ -105,7 +104,6 @@ export default function HomePage() {
       <section className="py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            Recent Exams
             <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-100">
               <div className="flex items-center justify-between mb-6">
                 <h3 className="text-2xl font-bold text-gray-900">Recent Practice</h3>
@@ -131,7 +129,6 @@ export default function HomePage() {
                 View All Practice Sessions
               </button>
             </div>
-            Study Tips
             <div className="bg-gradient-to-br from-green-500 to-blue-600 rounded-2xl p-8 text-white">
               <div className="flex items-center mb-6">
                 <Star className="w-6 h-6 mr-3" />
@@ -155,6 +152,40 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <div className="py-16 bg-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-12">
+            <h2 className="text-3xl font-bold text-gray-900 mb-4">Why Choose StudyPro?</h2>
+            <p className="text-lg text-gray-600">Everything you need to succeed in your exams</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-8">
+            <div className="text-center p-6 rounded-xl bg-gradient-to-br from-blue-50 to-indigo-50 hover:shadow-lg transition-all duration-200 transform hover:scale-105">
+              <div className="w-16 h-16 bg-blue-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Target className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Practice Tests</h3>
+              <p className="text-gray-600">Comprehensive practice tests with detailed explanations and instant feedback.</p>
+            </div>
+
+            <div className="text-center p-6 rounded-xl bg-gradient-to-br from-green-50 to-emerald-50 hover:shadow-lg transition-all duration-200 transform hover:scale-105">
+              <div className="w-16 h-16 bg-green-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <BarChart3 className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Progress Tracking</h3>
+              <p className="text-gray-600">Monitor your improvement with detailed analytics and performance insights.</p>
+            </div>
+
+            <div className="text-center p-6 rounded-xl bg-gradient-to-br from-purple-50 to-violet-50 hover:shadow-lg transition-all duration-200 transform hover:scale-105">
+              <div className="w-16 h-16 bg-purple-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                <Trophy className="h-8 w-8 text-white" />
+              </div>
+              <h3 className="text-xl font-semibold text-gray-900 mb-2">Achievements</h3>
+              <p className="text-gray-600">Earn badges and unlock achievements as you progress through your studies.</p>
+            </div>
+          </div>
+        </div>
+      </div>
       <BannerEndHome />
       <FooterMain />
     </div>

@@ -2,8 +2,7 @@
 import { ReduxState } from "@/store";
 import Link from "next/link";
 import { useSelector } from "react-redux";
-import ReduxLayout from "../layout/redux.layout";
-function Content() {
+export default function BannerEndHome() {
   const user = useSelector((state: ReduxState) => state.auth.user);
   return (
     !user && (
@@ -22,12 +21,5 @@ function Content() {
         </div>
       </section>
     )
-  );
-}
-export default function BannerEndHome() {
-  return (
-    <ReduxLayout>
-      <Content />
-    </ReduxLayout>
   );
 }

@@ -8,9 +8,7 @@ import Link from "next/link";
 import { useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 
-import ReduxLayout from "../layout/redux.layout";
-
-function Content() {
+export default function HomeMenu() {
   const user = useSelector((state: ReduxState) => state.auth.user);
   useEffect(() => {}, []);
   const dispatch = useDispatch();
@@ -52,13 +50,5 @@ function Content() {
         Sign Up
       </Link>
     </div>
-  );
-}
-
-export default function HomeMenu() {
-  return (
-    <ReduxLayout>
-      <Content />
-    </ReduxLayout>
   );
 }

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
-import ReduxProvider from "@/redux/redux.provider";
+import ReduxProvider from "@/components/provider/redux.provider";
+import ReactQueryProvider from "@/components/provider/query.provider";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -26,7 +27,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
-        <ReduxProvider>{children}</ReduxProvider>
+        <ReactQueryProvider>
+          <ReduxProvider>{children}</ReduxProvider>
+        </ReactQueryProvider>
       </body>
     </html>
   );
