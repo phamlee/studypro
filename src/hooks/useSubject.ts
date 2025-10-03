@@ -3,6 +3,7 @@ import SubjectService from "@/services/api/quizSubject";
 import { QUERY_KEY } from "@/common/query-key";
 import { ApiResponse } from "@/constant";
 import { Subject } from "@/components/group/subject.group";
+import { HookConfig } from "./config";
 
 export interface SubjectQuery {
   search?: string;
@@ -16,11 +17,8 @@ const getSubject = async ({ queryKey }: QueryFunctionContext<[string, SubjectQue
 };
 
 const useSubject = (query: SubjectQuery) => {
-  const { data, isLoading, refetch } = useQuery([QUERY_KEY.subjects, query], getSubject, {
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    staleTime: 1000 * 60, // 1 phút
-  });
+  const config = { ...HookConfig, staleTime: 1000 * 60 };
+  const { data, isLoading, refetch } = useQuery([QUERY_KEY.subjects, query], getSubject, config);
 
   return {
     isLoading,

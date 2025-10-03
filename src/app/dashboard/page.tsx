@@ -1,10 +1,8 @@
 "use client";
 import React, { useState } from "react";
 import {
-  ArrowLeft,
   Calendar,
   Clock,
-  Target,
   TrendingUp,
   TrendingDown,
   BookOpen,
@@ -16,8 +14,9 @@ import {
   Award,
   AlertCircle,
   Brain,
-  Zap,
 } from "lucide-react";
+import HeaderMain from "@/components/menu/client-menu";
+import SummaryOverview from "@/components/summary/overview";
 
 interface PracticeSession {
   id: string;
@@ -187,22 +186,12 @@ const mockWeakAreas: WeakArea[] = [
   },
 ];
 
-interface PracticeSummaryProps {
-  onBack: () => void;
-}
-
-export default function PracticeSummary({ onBack }: PracticeSummaryProps) {
+export default function PracticeSummary() {
   const [activeTab, setActiveTab] = useState("overview");
   const [selectedSubject, setSelectedSubject] = useState("All");
   const [searchTerm, setSearchTerm] = useState("");
-  const [sortBy, setSortBy] = useState("date");
 
-  const totalSessions = mockPracticeSessions.length;
-  const totalQuestions = mockPracticeSessions.reduce((sum, session) => sum + session.totalQuestions, 0);
-  const totalCorrect = mockPracticeSessions.reduce((sum, session) => sum + session.correctAnswers, 0);
-  const totalIncorrect = totalQuestions - totalCorrect;
-  const averageScore = Math.round(mockPracticeSessions.reduce((sum, session) => sum + session.score, 0) / totalSessions);
-  const totalStudyTime = mockPracticeSessions.reduce((sum, session) => sum + session.duration, 0);
+  const [sortBy, setSortBy] = useState("date");
 
   const subjects = ["All", ...Array.from(new Set(mockPracticeSessions.map((session) => session.subject)))];
 
@@ -257,43 +246,35 @@ export default function PracticeSummary({ onBack }: PracticeSummaryProps) {
       year: "numeric",
     });
   };
-
+  enum TabsKey {
+    OVERVIEW = "overview",
+    SESSIONS = "sessions",
+    INCORRECT = "incorrect",
+    WEAK_AREAS = "weak-areas",
+  }
   const tabs = [
-    { id: "overview", label: "Overview", icon: <BarChart3 className="w-5 h-5" /> },
-    { id: "sessions", label: "Practice History", icon: <BookOpen className="w-5 h-5" /> },
-    { id: "incorrect", label: "Incorrect Questions", icon: <XCircle className="w-5 h-5" /> },
-    { id: "weak-areas", label: "Weak Areas", icon: <AlertCircle className="w-5 h-5" /> },
+    { id: TabsKey.OVERVIEW, label: "Overview", icon: <BarChart3 className="w-5 h-5" /> },
+    { id: TabsKey.SESSIONS, label: "Practice History", icon: <BookOpen className="w-5 h-5" /> },
+    { id: TabsKey.INCORRECT, label: "Incorrect Questions", icon: <XCircle className="w-5 h-5" /> },
+    { id: TabsKey.WEAK_AREAS, label: "Weak Areas", icon: <AlertCircle className="w-5 h-5" /> },
   ];
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <button onClick={onBack} className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors">
-              <ArrowLeft className="w-5 h-5" />
-              <span className="font-medium">Back to Home</span>
-            </button>
-
-            <div className="flex items-center space-x-2">
-              <Brain className="w-8 h-8 text-blue-600" />
-              <span className="text-2xl font-bold text-gray-900">StudyPro</span>
-            </div>
-
-            <button className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
-              <Download className="w-4 h-4" />
-              <span>Export Report</span>
-            </button>
-          </div>
-        </div>
-      </div>
+      <HeaderMain />
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Page Title */}
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-gray-900 mb-2">Practice Summary</h1>
-          <p className="text-gray-600">Comprehensive analysis of your study progress and performance</p>
+        <div className="flex items-center justify-between">
+          <div className="mb-8">
+            <h1 className="text-3xl font-bold text-gray-900 mb-2">Practice Summary</h1>
+            <p className="text-gray-600">Comprehensive analysis of your study progress and performance</p>
+          </div>
+          <button className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">
+            <Download className="w-4 h-4" />
+            <span>Export Report</span>
+          </button>
         </div>
 
         {/* Navigation Tabs */}
@@ -317,110 +298,8 @@ export default function PracticeSummary({ onBack }: PracticeSummaryProps) {
 
           {/* Tab Content */}
           <div className="p-8">
-            {activeTab === "overview" && (
-              <div className="space-y-8">
-                {/* Key Statistics */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
-                  <div className="bg-gradient-to-r from-blue-50 to-blue-100 p-6 rounded-xl">
-                    <div className="flex items-center space-x-3 mb-2">
-                      <BookOpen className="w-6 h-6 text-blue-600" />
-                      <span className="text-sm font-medium text-blue-800">Total Sessions</span>
-                    </div>
-                    <div className="text-3xl font-bold text-blue-900">{totalSessions}</div>
-                  </div>
-
-                  <div className="bg-gradient-to-r from-green-50 to-green-100 p-6 rounded-xl">
-                    <div className="flex items-center space-x-3 mb-2">
-                      <Target className="w-6 h-6 text-green-600" />
-                      <span className="text-sm font-medium text-green-800">Average Score</span>
-                    </div>
-                    <div className="text-3xl font-bold text-green-900">{averageScore}%</div>
-                  </div>
-
-                  <div className="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl">
-                    <div className="flex items-center space-x-3 mb-2">
-                      <Clock className="w-6 h-6 text-purple-600" />
-                      <span className="text-sm font-medium text-purple-800">Study Time</span>
-                    </div>
-                    <div className="text-3xl font-bold text-purple-900">
-                      {Math.floor(totalStudyTime / 60)}h {totalStudyTime % 60}m
-                    </div>
-                  </div>
-
-                  <div className="bg-gradient-to-r from-orange-50 to-orange-100 p-6 rounded-xl">
-                    <div className="flex items-center space-x-3 mb-2">
-                      <Zap className="w-6 h-6 text-orange-600" />
-                      <span className="text-sm font-medium text-orange-800">Questions</span>
-                    </div>
-                    <div className="text-3xl font-bold text-orange-900">{totalQuestions}</div>
-                  </div>
-                </div>
-
-                {/* Performance Breakdown */}
-                <div className="grid md:grid-cols-2 gap-8">
-                  <div className="bg-gray-50 p-6 rounded-xl">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Answer Breakdown</h3>
-                    <div className="space-y-4">
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2">
-                          <CheckCircle className="w-5 h-5 text-green-500" />
-                          <span className="text-gray-700">Correct Answers</span>
-                        </div>
-                        <span className="font-semibold text-green-600">{totalCorrect}</span>
-                      </div>
-                      <div className="flex items-center justify-between">
-                        <div className="flex items-center space-x-2">
-                          <XCircle className="w-5 h-5 text-red-500" />
-                          <span className="text-gray-700">Incorrect Answers</span>
-                        </div>
-                        <span className="font-semibold text-red-600">{totalIncorrect}</span>
-                      </div>
-                      <div className="w-full bg-gray-200 rounded-full h-3">
-                        <div className="bg-green-500 h-3 rounded-full" style={{ width: `${(totalCorrect / totalQuestions) * 100}%` }}></div>
-                      </div>
-                      <div className="text-center text-sm text-gray-600">{Math.round((totalCorrect / totalQuestions) * 100)}% Accuracy Rate</div>
-                    </div>
-                  </div>
-
-                  <div className="bg-gray-50 p-6 rounded-xl">
-                    <h3 className="text-lg font-semibold text-gray-900 mb-4">Subject Performance</h3>
-                    <div className="space-y-3">
-                      {subjects.slice(1).map((subject) => {
-                        const subjectSessions = mockPracticeSessions.filter((s) => s.subject === subject);
-                        const subjectAvg = Math.round(subjectSessions.reduce((sum, s) => sum + s.score, 0) / subjectSessions.length);
-                        return (
-                          <div key={subject} className="flex items-center justify-between">
-                            <span className="text-gray-700">{subject}</span>
-                            <div className="flex items-center space-x-2">
-                              <div className="w-20 bg-gray-200 rounded-full h-2">
-                                <div className="bg-blue-500 h-2 rounded-full" style={{ width: `${subjectAvg}%` }}></div>
-                              </div>
-                              <span className="font-semibold text-gray-900 w-10">{subjectAvg}%</span>
-                            </div>
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-
-                {/* Recent Performance Trend */}
-                <div className="bg-gray-50 p-6 rounded-xl">
-                  <h3 className="text-lg font-semibold text-gray-900 mb-4">Recent Performance</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
-                    {mockPracticeSessions.slice(0, 5).map((session, index) => (
-                      <div key={session.id} className="text-center">
-                        <div className={`text-2xl font-bold mb-1 ${getScoreColor(session.score)}`}>{session.score}%</div>
-                        <div className="text-xs text-gray-500">{formatDate(session.date)}</div>
-                        <div className="text-xs text-gray-600 mt-1">{session.subject}</div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {activeTab === "sessions" && (
+            {activeTab === TabsKey.OVERVIEW && <SummaryOverview />}
+            {activeTab === TabsKey.SESSIONS && (
               <div className="space-y-6">
                 {/* Filters */}
                 <div className="flex flex-col md:flex-row gap-4">
@@ -508,7 +387,7 @@ export default function PracticeSummary({ onBack }: PracticeSummaryProps) {
               </div>
             )}
 
-            {activeTab === "incorrect" && (
+            {activeTab === TabsKey.INCORRECT && (
               <div className="space-y-6">
                 {/* Filters */}
                 <div className="flex flex-col md:flex-row gap-4">
@@ -586,7 +465,7 @@ export default function PracticeSummary({ onBack }: PracticeSummaryProps) {
               </div>
             )}
 
-            {activeTab === "weak-areas" && (
+            {activeTab === TabsKey.WEAK_AREAS && (
               <div className="space-y-6">
                 <div className="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
                   <div className="flex items-center space-x-2">

@@ -2,16 +2,18 @@ import { configureStore } from "@reduxjs/toolkit";
 import { persistedAuthReducer } from "@/redux/authSlice";
 import { persistStore } from "redux-persist";
 import { combineReducers } from "redux";
+import templateReducer from "@/redux/templateSlice";
 
 // RootState interface
 export interface ReduxState {
   auth: ReturnType<typeof persistedAuthReducer>;
-  // template: ReturnType<typeof templateReducer>;
+  template: ReturnType<typeof templateReducer>;
 }
 
 // Root reducer
 const rootReducer = combineReducers({
   auth: persistedAuthReducer,
+  template: templateReducer,
 });
 
 // ✅ Singleton pattern: đảm bảo store chỉ tạo 1 lần

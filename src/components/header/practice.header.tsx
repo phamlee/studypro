@@ -2,7 +2,7 @@ import Link from "next/link";
 import { ArrowLeft, BookOpen } from "lucide-react";
 import TimeCount, { TimerHandle } from "../time/timeCount";
 import React from "react";
-import { Question } from "../practice-page";
+import { IQuestion } from "../practice-page";
 
 export default function PracticeHeader({
   backLink,
@@ -10,11 +10,13 @@ export default function PracticeHeader({
   timerRef,
   handleTimeUp,
   sampleQuestions,
+  minute,
 }: {
   backLink?: string;
   currentQuestion: number;
-  sampleQuestions: Question[];
+  sampleQuestions: IQuestion[];
   timerRef: React.RefObject<TimerHandle | null>;
+  minute: number;
   handleTimeUp: () => void;
 }) {
   return (
@@ -25,7 +27,7 @@ export default function PracticeHeader({
       </Link>
 
       <div className="flex items-center space-x-6">
-        <TimeCount ref={timerRef} duration={600} onTimeUp={handleTimeUp} />
+        <TimeCount ref={timerRef} duration={minute * 60} onTimeUp={handleTimeUp} />
         <div className="flex items-center space-x-2 text-gray-600">
           <BookOpen className="w-5 h-5" />
           <span className="font-medium">

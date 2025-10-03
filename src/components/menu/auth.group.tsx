@@ -16,7 +16,7 @@ export default function AuthMenuGroup() {
             href={"./quiz"}
             className="bg-blue-600 text-white px-8 py-4 rounded-xl hover:bg-blue-700 transition-all transform hover:scale-105 font-semibold text-lg shadow-lg hover:shadow-xl flex items-center justify-center space-x-2"
           >
-            <span>Start Free Practice</span>
+            <span>Trial Exam</span>
             <ArrowRight className="w-5 h-5" />
           </Link>
           <Link
@@ -28,13 +28,22 @@ export default function AuthMenuGroup() {
           </Link>
         </>
       ) : (
-        <Link
-          href={"./quiz"}
-          className="bg-blue-600 text-white px-8 py-4 rounded-xl hover:bg-blue-700 transition-all transform hover:scale-105 font-semibold text-lg shadow-lg hover:shadow-xl flex items-center justify-center space-x-2"
-        >
-          <span>Start Practice</span>
-          <ArrowRight className="w-5 h-5" />
-        </Link>
+        <>
+          <Link
+            href={"./quiz"}
+            className="bg-blue-600 text-white px-8 py-4 rounded-xl hover:bg-blue-700 transition-all transform hover:scale-105 font-semibold text-lg shadow-lg hover:shadow-xl flex items-center justify-center space-x-2"
+          >
+            <span>Start Exam</span>
+            <ArrowRight className="w-5 h-5" />
+          </Link>
+          <Link
+            href={"./dashboard"}
+            className="px-8 py-4 bg-green-600 text-white text-lg font-semibold rounded-lg hover:bg-green-700 transition-all duration-200 transform hover:scale-105 shadow-lg flex items-center space-x-2"
+          >
+            <BarChart3 className="w-6 h-6" />
+            <span>View My Progress</span>
+          </Link>
+        </>
       )}
     </div>
   );

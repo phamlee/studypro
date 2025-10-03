@@ -31,3 +31,45 @@ export enum AllTypeDefault {
   general = "general",
   mixed = "mixed",
 }
+export interface IOptionsQuestion {
+  key: string;
+  value: string;
+}
+export enum Difficulty {
+  easy = "easy",
+  medium = "medium",
+  hard = "hard",
+}
+export interface IUserAnswer {
+  questionId: string; // ObjectId dưới dạng string
+  selected: string[]; // các key được chọn
+  isCorrect: boolean;
+  secondsSpent?: number;
+}
+export interface ISubmission {
+  categories?: string[];
+  subject?: string[];
+  level?: Difficulty;
+  answers?: IUserAnswer[];
+  totalScore?: number;
+  totalCorrect?: number;
+  totalQuestions?: number;
+  timeElapsed?: number;
+  duration?: number; // minute do practice
+  endTime?: Date;
+  status?: string;
+  attempt?: number;
+}
+
+export interface IQuizResult {
+  questionId: string;
+  selected: string[];
+  timeSpent: number;
+  isCorrect: boolean;
+  correctAnswer: IOptionsQuestion[];
+  explanation: string;
+}
+export interface IQuizResultResponse {
+  results: IQuizResult[];
+  submission: ISubmission;
+}

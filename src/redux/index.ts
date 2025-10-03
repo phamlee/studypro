@@ -1,7 +1,7 @@
 import { store } from "@/store";
-// import { setTemplate, setPriceGroup } from "./templateSlice";
 import { UserData } from "./authSlice";
-// import TemplateService from "@/services/api/template.api";
+import ConfigService from "@/services/api/config.api";
+import { setTemplate } from "./templateSlice";
 
 export default class ReduxService {
   static dispatch = store.dispatch;
@@ -16,7 +16,21 @@ export default class ReduxService {
     const token = store.getState().auth.token;
     return token ? `Bearer ${token}` : null;
   }
+  static async loadTemplates() {
+    const state = this.getState();
+    const templateState = state.template;
+    const now = Date.now();
 
+    // Nếu đã fetch trong vòng 1 ngày thì return cache
+    if (templateState.lastFetched && now - templateState.lastFetched < 24 * 60 * 60 * 1000) {
+      return templateState.data;
+    }
+
+    // Ngược lại gọi API
+    const res = await ConfigService.getTemplate();
+    if (res?.data) this.dispatch(setTemplate(res?.data || null));
+    return res.data;
+  }
   // static getBearerRefreshToken(): string | null {
   //   const user = this.getUser();
   //   return user ? `Bearer ${user.refreshToken}` : null;

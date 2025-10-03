@@ -17,8 +17,8 @@ type CancelTokenHandler<T extends string> = Record<T, CancelTokenRequestHandler>
 async function refreshAccessToken(): Promise<string | null> {
   try {
     // Gọi API refresh token (cookie HTTP-only sẽ tự gửi)
-    const res = await BaseAPI.post<{ accessToken: string }>("/auth/refresh");
-    const newToken = res.data.accessToken;
+    const res = await BaseAPI.post<{ data: { accessToken: string } }>("/auth/user/refresh", {}, { withCredentials: true });
+    const newToken = res.data.data.accessToken;
 
     // Lưu vào redux (memory only)
     store.dispatch(setAccessToken(newToken));
@@ -46,6 +46,7 @@ export default class APIService {
     body?: B,
     token: string | null = null,
     header: Record<string, string> = {},
+    cookiesEnabled: boolean = false,
   ): Promise<R> {
     const AUTH_TOKEN = token || ReduxService.getBearerToken();
 
@@ -59,7 +60,7 @@ export default class APIService {
       url,
       headers: {},
     };
-    if (apiUrl.includes("auth")) config.withCredentials = true;
+    if (apiUrl.includes("auth") || cookiesEnabled) config.withCredentials = true;
 
     if (cancelTokenHandlerObject) {
       config.cancelToken = cancelTokenHandlerObject[name].handleRequestCancellation().token;
@@ -94,7 +95,7 @@ export default class APIService {
           const newToken = await refreshAccessToken();
           if (newToken) {
             // Retry request with new token
-            config.headers = { ...config.headers, Authorization: newToken };
+            config.headers = { ...config.headers, Authorization: "Bearer " + newToken };
             try {
               const retryRes = await BaseAPI.request<R>(config);
               return retryRes.data;
@@ -107,11 +108,11 @@ export default class APIService {
             showNotificationError("Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại");
             throw error;
           }
-        } else if (error.response.status === 500) {
+        } else if (error.status === 500) {
           showNotificationError("Lỗi Cập nhật");
-          showNotificationError(error.response.data?.message);
+          showNotificationError(error.response?.data?.message);
         } else if (!error.message?.includes("canceled")) {
-          showNotificationError(error.response.data?.message);
+          showNotificationError(error.response?.data?.message);
         }
 
         throw error; // ✅ luôn throw error thay vì return false

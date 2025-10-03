@@ -3,10 +3,13 @@ import APIService from "./index";
 import { ApiResponse, METHOD_TYPE } from "@/constant";
 import { SubjectQuery } from "@/hooks/useSubject";
 import { Subject } from "@/components/group/subject.group";
+import { getLanguage } from "@/utils/language";
 const ApiUrl = `/subject`;
+
 const SubjectService = {
   getAll(query: SubjectQuery): Promise<ApiResponse<Subject[]>> {
-    return APIService.request(METHOD_TYPE.GET, ApiUrl, this.getAll.name, cancelTokenHandlerObject, query as Record<string, unknown>); // response type
+    const lang = getLanguage();
+    return APIService.request(METHOD_TYPE.GET, ApiUrl, this.getAll.name, cancelTokenHandlerObject, { lang, ...query } as Record<string, unknown>); // response type
   },
 };
 

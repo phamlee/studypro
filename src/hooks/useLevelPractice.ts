@@ -3,6 +3,7 @@ import { QUERY_KEY } from "@/common/query-key";
 import { ApiResponse } from "@/constant";
 import LevelService from "@/services/api/practiceLevel";
 import { Level } from "@/components/group/level.group";
+import { HookConfig } from "./config";
 
 export interface LevelQuery {
   search?: string;
@@ -15,11 +16,8 @@ const getLevel = async ({ queryKey }: QueryFunctionContext<[string, LevelQuery]>
 };
 
 const useLevel = (query: LevelQuery) => {
-  const { data, isLoading, refetch } = useQuery([QUERY_KEY.practiceLevels, query], getLevel, {
-    refetchOnWindowFocus: false,
-    refetchOnReconnect: false,
-    staleTime: 1000 * 60, // 1 phút
-  });
+  const config = { ...HookConfig, staleTime: 1000 * 60 };
+  const { data, isLoading, refetch } = useQuery([QUERY_KEY.practiceLevels, query], getLevel, config);
 
   return {
     isLoading,

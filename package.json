@@ -2,6 +2,7 @@
   "name": "online-test",
   "version": "0.1.0",
   "private": true,
+  "author": "thienlytky123",
   "scripts": {
     "dev": "next dev --turbopack",
     "dev:product": "next build --turbopack && next start",

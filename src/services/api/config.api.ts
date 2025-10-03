@@ -4,7 +4,7 @@ import { ApiResponse, METHOD_TYPE } from "@/constant";
 const ApiUrl = `/config`;
 const ConfigService = {
   getTemplate(): Promise<ApiResponse<object>> {
-    return APIService.request(METHOD_TYPE.POST, ApiUrl + "/template", this.getTemplate.name, cancelTokenHandlerObject); // response type
+    return APIService.request(METHOD_TYPE.GET, ApiUrl + "/template", this.getTemplate.name, cancelTokenHandlerObject); // response type
   },
 };
 

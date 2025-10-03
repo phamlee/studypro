@@ -40,7 +40,7 @@ export const authSlice = createSlice({
 const authPersistConfig = {
   key: "auth",
   storage,
-  whitelist: ["user"], // chỉ persist user, không persist accessToken
+  whitelist: ["user", "token"], // chỉ persist user, không persist accessToken
 };
 
 // Persisted reducer

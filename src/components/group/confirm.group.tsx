@@ -9,6 +9,7 @@ import { AllTypeDefault } from "@/constant";
 import Link from "next/link";
 import { useSelector } from "react-redux";
 import { ReduxState } from "@/store";
+import { LoadingIcon } from "../loading";
 
 interface ConfirmGroupProps {
   selectedLevel: Level | null;
@@ -16,6 +17,7 @@ interface ConfirmGroupProps {
   selectedSubject: Subject | null;
   handleStart: () => void;
   handleBack: () => void;
+  loading?: boolean;
 }
 export default function ConfirmGroup({ handleStart, handleBack, ...config }: ConfirmGroupProps) {
   const user = useSelector((state: ReduxState) => state.auth.user);
@@ -53,10 +55,11 @@ export default function ConfirmGroup({ handleStart, handleBack, ...config }: Con
           </div>
 
           <button
+            disabled={config.loading}
             onClick={handleStart}
             className="w-full bg-blue-600 text-white py-4 px-6 rounded-xl text-lg font-semibold hover:bg-blue-700 transition-colors flex items-center justify-center space-x-2"
           >
-            <Target className="w-6 h-6" />
+            {config.loading ? <LoadingIcon /> : <Target className="w-6 h-6" />}
             <span>Start Practice Test</span>
           </button>
         </div>

@@ -1,8 +1,10 @@
 "use client";
+import { Clock } from "lucide-react";
 import { useEffect, useRef, useState, forwardRef, useImperativeHandle, memo } from "react";
 
 export interface TimerHandle {
   getTimeElapsed: () => number;
+  stop: () => void; // 👈 thêm stop
 }
 
 interface TimerProps {
@@ -11,25 +13,37 @@ interface TimerProps {
 }
 
 const TimeOut = forwardRef<TimerHandle, TimerProps>(({ duration, onTimeUp }, ref) => {
-  const [displayTime, setDisplayTime] = useState(0); // chỉ render cho Timer
+  const [displayTime, setDisplayTime] = useState(0);
   const timeElapsedRef = useRef(0);
+  const timerRef = useRef<NodeJS.Timeout | null>(null); // 👈 giữ ref cho interval
+  const [stopped, setStopped] = useState(false);
 
   useImperativeHandle(ref, () => ({
     getTimeElapsed: () => timeElapsedRef.current,
+    stop: () => {
+      if (timerRef.current) {
+        clearInterval(timerRef.current);
+        timerRef.current = null;
+        setStopped(true);
+      }
+    },
   }));
 
   useEffect(() => {
-    const timer = setInterval(() => {
+    timerRef.current = setInterval(() => {
       timeElapsedRef.current += 1;
       setDisplayTime(timeElapsedRef.current);
 
       if (duration && timeElapsedRef.current >= duration) {
-        clearInterval(timer);
+        if (timerRef.current) clearInterval(timerRef.current);
+        timerRef.current = null;
         onTimeUp?.();
       }
     }, 1000);
 
-    return () => clearInterval(timer);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
   }, [duration, onTimeUp]);
 
   const formatTime = (seconds: number) => {
@@ -39,17 +53,25 @@ const TimeOut = forwardRef<TimerHandle, TimerProps>(({ duration, onTimeUp }, ref
   };
 
   return (
-    <span className="font-mono text-lg text-red-600">
-      <div
-        className="inline-block w-6 h-6 mr-2 mt-2"
-        style={{
-          WebkitMask: "url('/images/icons/clock.gif') no-repeat center",
-          WebkitMaskSize: "contain",
-          backgroundColor: "red",
-        }}
-      ></div>
-      {formatTime(displayTime)}
-    </span>
+    <div>
+      <span className={`font-mono text-lg ${stopped ? "text-green-500" : "text-red-600"}`}>
+        {stopped ? (
+          <Clock className="inline-block w-6 h-6 mr-1 " />
+        ) : (
+          <div
+            className="inline-block w-6 h-6 mt-2 mr-1"
+            style={{
+              WebkitMask: "url('/images/icons/clock.gif') no-repeat center",
+              WebkitMaskSize: "contain",
+              backgroundColor: "red",
+              marginBottom: "-5%",
+            }}
+          ></div>
+        )}
+        {formatTime(displayTime)}
+      </span>
+      <span className="text-blue-500 mr-2 font-bold text-large"> / {duration ? formatTime(duration) : "∞"} </span>
+    </div>
   );
 });
 

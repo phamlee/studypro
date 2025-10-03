@@ -12,3 +12,9 @@ export const OBSERVER_KEY = {
   REFETCH_LIST_DETAILS_NFT: "REFETCH_LIST_DETAILS_NFT",
   REFETCH_BEST_REVIEWER: "REFETCH_BEST_REVIEWER",
 };
+
+export enum languageEnum {
+  vi = "vi",
+  en = "en",
+}
+export const languageKey = "studyPro-language";

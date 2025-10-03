@@ -8,6 +8,10 @@ import { ReduxState } from "@/store";
 import ConfirmGroup from "../group/confirm.group";
 import { AllTypeDefault } from "@/constant";
 import { HeaderMainClient } from "../header/header.client";
+import { IQuestion } from ".";
+import QuizService from "@/services/api/quizExam";
+import { IQuizExamRequest } from "@/hooks/useQuiz";
+import { useRouter } from "next/navigation";
 type StepType = "subject" | "level" | "category";
 enum stepType {
   Subject = "subject",
@@ -23,11 +27,12 @@ export interface PracticeConfig {
 }
 interface PracticeSelectionProps {
   onBack: () => void;
-  onStartPractice: (config: PracticeConfig) => void;
+  onStartPractice: (config: IQuestion[], min: number, submissionId: string) => void;
   isSignedIn: boolean;
 }
 
 export default function PracticeSelection({ onStartPractice }: PracticeSelectionProps) {
+  const router = useRouter();
   const user = useSelector((state: ReduxState) => state.auth.user);
   const [step, setStep] = useState<StepType>("subject");
   const [stepped, setStepped] = useState<number>(0);
@@ -35,7 +40,11 @@ export default function PracticeSelection({ onStartPractice }: PracticeSelection
   const [selectedLevel, setSelectedLevel] = useState<Level | null>(null);
   const [selectedCategory, setSelectedCategory] = useState<Category | null>(null);
   const [start, setStart] = useState<boolean>(!user);
+  const [loading, setLoading] = useState<boolean>(false);
 
+  if (!user) {
+    window.location.href = "/signin";
+  }
   const handleSubjectSelect = (subject: Subject) => {
     setSelectedSubject(subject);
     setSelectedLevel(null);
@@ -56,25 +65,44 @@ export default function PracticeSelection({ onStartPractice }: PracticeSelection
     setStepped(2);
   };
 
-  const handleQuickStart = () => {
-    onStartPractice({
-      subject: AllTypeDefault.general,
-      level: AllTypeDefault.mixed,
-      category: AllTypeDefault.general,
-      isCustom: false,
-    });
-
-    setStart(true);
+  const handleQuickStart = async () => {
+    if (loading) return;
+    try {
+      const { data } = await QuizService.generateExamUser();
+      if (!data?.questions?.length) {
+        setLoading(false);
+        return false;
+      }
+      onStartPractice(data.questions, data?.min, data.submissionId || "");
+      setLoading(false);
+      setStart(true);
+    } catch (e) {
+      console.log("This Subject question not ready, please chose another:", e);
+      router.push("/quiz");
+    }
   };
 
-  const handleStart = () => {
-    if (!selectedSubject || !selectedLevel) return;
-    onStartPractice({
-      subject: selectedSubject,
-      level: selectedLevel,
-      category: selectedCategory || AllTypeDefault.general,
-      isCustom: false,
-    });
+  const handleStart = async () => {
+    if (!selectedSubject || !selectedLevel || loading) return;
+    setLoading(true);
+    try {
+      const query: IQuizExamRequest = {
+        levelId: selectedLevel._id,
+        subjectId: selectedSubject._id,
+        categoryId: selectedCategory?._id || undefined,
+      };
+      const { data } = await QuizService.generateExamUser(query);
+      if (!data?.questions?.length) {
+        setLoading(false);
+        return false;
+      }
+      onStartPractice(data.questions, data?.min, data.submissionId || "");
+      setLoading(false);
+      setStart(true);
+    } catch (e) {
+      console.log("This Subject question not ready, please chose another:", e);
+      router.push("/quiz");
+    }
   };
 
   const renderBreadcrumb = () => (

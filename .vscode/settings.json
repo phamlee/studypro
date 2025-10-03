@@ -1,3 +1,10 @@
 {
-  "cSpell.words": ["persistor", "fakedata"]
+  "cSpell.words": ["persistor", "fakedata"],
+  "cSpell.ignoreRegExpList": [
+    "/[àáạảãâầấậẩẫăằắặẳẵèéẹẻẽêềếệểễìíịỉĩòóọỏõôồốộổỗơờớợởỡùúụủũưừứựửữỳýỵỷỹđ]+/giu",
+    "trong",
+    "hsts",
+    "/\\/\\/.*$/", // ignore single-line comments //
+    "/\\/\\*[\\s\\S]*?\\*\\//" // ignore block comments /* */
+  ]
 }
