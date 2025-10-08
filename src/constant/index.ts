@@ -1,3 +1,5 @@
+export const NamePage = "SkyMoon";
+
 export interface User {
   name: string;
   email: string;
@@ -63,8 +65,8 @@ export interface ISubmission {
 
 export interface IQuizResult {
   questionId: string;
-  selected: string[];
-  timeSpent: number;
+  selectedAnswer: string[];
+  secondsSpent: number;
   isCorrect: boolean;
   correctAnswer: IOptionsQuestion[];
   explanation: string;
@@ -73,3 +75,4 @@ export interface IQuizResultResponse {
   results: IQuizResult[];
   submission: ISubmission;
 }
+export const localStorageSubmission = "LocalStorage_Submission";

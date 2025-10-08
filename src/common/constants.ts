@@ -18,3 +18,11 @@ export enum languageEnum {
   en = "en",
 }
 export const languageKey = "studyPro-language";
+
+export interface PaginationResponse<T> {
+  items: T[];
+  page: number;
+  totalPages: number;
+  limit: number;
+  total: number;
+}

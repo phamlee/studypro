@@ -7,6 +7,7 @@ import UserService, { SignupPayload } from "@/services/api/auth.api";
 import SignupForm from "@/components/formdata/signup.form";
 import SignLayout from "@/components/layout/sign.layout";
 import { getAxiosErrorMessage } from "@/services/api";
+import { NamePage } from "@/constant";
 
 export default function SignUp() {
   const [formData, setFormData] = useState({
@@ -53,7 +54,7 @@ export default function SignUp() {
       </div>
 
       <div className="bg-white rounded-2xl shadow-lg p-6">
-        <h3 className="text-lg font-semibold text-gray-900 mb-4">Why join StudyPro?</h3>
+        <h3 className="text-lg font-semibold text-gray-900 mb-4">Why join {NamePage}?</h3>
         <div className="space-y-3">
           <div className="flex items-center space-x-3">
             <CheckCircle className="w-5 h-5 text-green-500" />

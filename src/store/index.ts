@@ -5,10 +5,7 @@ import { combineReducers } from "redux";
 import templateReducer from "@/redux/templateSlice";
 
 // RootState interface
-export interface ReduxState {
-  auth: ReturnType<typeof persistedAuthReducer>;
-  template: ReturnType<typeof templateReducer>;
-}
+export type ReduxState = ReturnType<typeof store.getState>;
 
 // Root reducer
 const rootReducer = combineReducers({

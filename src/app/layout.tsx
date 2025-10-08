@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import ReduxProvider from "@/components/provider/redux.provider";
 import ReactQueryProvider from "@/components/provider/query.provider";
+import { NamePage } from "@/constant";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -15,8 +16,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "SkyMoon",
-  description: "Study online, practice with SkyMoon",
+  title: NamePage,
+  description: "Study online, practice with " + NamePage,
 };
 
 export default function RootLayout({

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ArrowLeft, Brain } from "lucide-react";
+import { NamePage } from "@/constant";
 
 export default function SignHeader({ backLink }: { backLink?: string }) {
   return (
@@ -12,7 +13,7 @@ export default function SignHeader({ backLink }: { backLink?: string }) {
       <div className="flex justify-center mb-6">
         <div className="flex items-center space-x-2">
           <Brain className="w-10 h-10 text-blue-600" />
-          <span className="text-3xl font-bold text-gray-900">SkyMoon</span>
+          <span className="text-3xl font-bold text-gray-900">{NamePage}</span>
         </div>
       </div>
 

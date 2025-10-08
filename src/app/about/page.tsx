@@ -120,7 +120,7 @@ const team = [
 const timeline = [
   {
     year: "2020",
-    title: "StudyPro Founded",
+    title: "SkyMoon Founded",
     description: "Started with a vision to make quality exam preparation accessible to all students.",
   },
   {
@@ -157,7 +157,7 @@ export default function About() {
           <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <Brain className="w-10 h-10 text-blue-600" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">About StudyPro</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">About SkyMoon</h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
             Empowering students worldwide with intelligent exam preparation tools and personalized learning experiences.
           </p>
@@ -176,7 +176,7 @@ export default function About() {
 
         {/* Stats Section */}
         <div className="mb-16">
-          <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">StudyPro by the Numbers</h2>
+          <h2 className="text-3xl font-bold text-gray-900 text-center mb-12">SkyMoon by the Numbers</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
             {stats.map((stat, index) => (
               <div key={index} className="bg-white p-6 rounded-2xl shadow-lg text-center">
@@ -334,7 +334,7 @@ export default function About() {
         {/* CTA Section */}
         <div className="text-center bg-white rounded-2xl shadow-lg p-12">
           <h2 className="text-3xl font-bold text-gray-900 mb-4">Ready to Start Learning?</h2>
-          <p className="text-xl text-gray-600 mb-8">Join thousands of students who have improved their exam scores with StudyPro</p>
+          <p className="text-xl text-gray-600 mb-8">Join thousands of students who have improved their exam scores with SkyMoon</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href={"/quiz"} className="bg-blue-600 text-white px-8 py-4 rounded-xl font-semibold hover:bg-blue-700 transition-colors">
               Start Free Practice

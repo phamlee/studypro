@@ -9,7 +9,7 @@ const steps = [
   {
     id: "signup",
     title: "Create Your Account",
-    description: "Sign up for free to unlock all StudyPro features",
+    description: "Sign up for free to unlock all SkyMoon features",
     icon: <User className="w-8 h-8" />,
     color: "bg-blue-500",
     details: [
@@ -138,9 +138,9 @@ export default function GettingStarted() {
           <div className="w-20 h-20 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
             <Play className="w-10 h-10 text-blue-600" />
           </div>
-          <h1 className="text-4xl font-bold text-gray-900 mb-4">Getting Started with StudyPro</h1>
+          <h1 className="text-4xl font-bold text-gray-900 mb-4">Getting Started with SkyMoon</h1>
           <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-            Welcome to StudyPro! Follow these simple steps to start your learning journey and master your exams with confidence.
+            Welcome to SkyMoon! Follow these simple steps to start your learning journey and master your exams with confidence.
           </p>
         </div>
 
@@ -258,7 +258,7 @@ export default function GettingStarted() {
         {/* CTA Section */}
         <div className="text-center bg-gradient-to-r from-blue-600 to-purple-600 rounded-2xl p-12 text-white">
           <h2 className="text-3xl font-bold mb-4">Ready to Start Your Journey?</h2>
-          <p className="text-xl mb-8 opacity-90">Join thousands of students who have improved their grades with StudyPro</p>
+          <p className="text-xl mb-8 opacity-90">Join thousands of students who have improved their grades with SkyMoon</p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link href={"/"} className="bg-white text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-gray-100 transition-colors">
               Start Practicing Now

@@ -1,5 +1,7 @@
 /* eslint-disable @next/next/no-img-element */
-import { Brain, BookOpen, Target, Award, Clock } from "lucide-react";
+import { NamePage } from "@/constant";
+import { Brain, BookOpen, Target, Award, Clock, Home } from "lucide-react";
+import Link from "next/link";
 export function LoadingIcon() {
   return <img src="/images/icons/loadingCircle.gif" alt="Loading" className="inline-block w-16 h-16 mx-auto" />;
 }
@@ -13,7 +15,7 @@ interface LoadingPageProps {
 
 const loadingMessages = {
   default: {
-    message: "Loading StudyPro...",
+    message: `Loading ${NamePage}...`,
     subMessage: "Preparing your learning experience",
   },
   test: {
@@ -52,10 +54,10 @@ export function LoadingPage({ message, subMessage, type = "default", showProgres
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center">
       <div className="text-center max-w-md w-full px-4">
         {/* Logo and Brand */}
-        <div className="flex items-center justify-center space-x-3 mb-8">
+        <Link href="/" className="flex items-center justify-center space-x-3 mb-8">
           <Brain className="w-12 h-12 text-blue-600" />
-          <span className="text-3xl font-bold text-gray-900">StudyPro</span>
-        </div>
+          <span className="text-3xl font-bold text-gray-900">{NamePage}</span>
+        </Link>
 
         {/* Main Loading Animation */}
         <div className="mb-8">
@@ -130,6 +132,12 @@ export function LoadingPage({ message, subMessage, type = "default", showProgres
 
         {/* Subtle tip or motivation */}
         <div className="mt-6 text-sm text-gray-500 italic">Success is the sum of small efforts repeated day in and day out</div>
+        <div className="flex justify-center p-5">
+          <Link href="/" className="flex items-center space-x-2 text-blue-600  hover:text-red-500 transition-colors">
+            <Home className="w-4 h-4" />
+            <span>Go To Home</span>
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -18,6 +18,7 @@ import {
   Brain,
   Zap,
 } from "lucide-react";
+import { NamePage } from "@/constant";
 
 interface PracticeSession {
   id: string;
@@ -278,7 +279,7 @@ export default function PracticeSummary({ onBack }: PracticeSummaryProps) {
 
             <div className="flex items-center space-x-2">
               <Brain className="w-8 h-8 text-blue-600" />
-              <span className="text-2xl font-bold text-gray-900">StudyPro</span>
+              <span className="text-2xl font-bold text-gray-900">{NamePage}</span>
             </div>
 
             <button className="flex items-center space-x-2 bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors">

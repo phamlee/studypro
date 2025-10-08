@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSelector } from "react-redux";
 import { ReduxState } from "@/store";
 import { usePathname } from "next/navigation";
+import { NamePage } from "@/constant";
 // import LanguageSelector from "../language";
 
 export default function HeaderMain() {
@@ -22,7 +23,7 @@ export default function HeaderMain() {
           <div className="flex justify-between items-center h-16">
             <Link href={"/"} className="flex items-center space-x-2">
               <Brain className="w-8 h-8 text-blue-600" />
-              <span className="text-2xl font-bold text-gray-900">SkyMoon</span>
+              <span className="text-2xl font-bold text-gray-900">{NamePage}</span>
             </Link>
             <div className="hidden md:flex items-center space-x-8">
               <Link href="/quiz" className={linkClass("/quiz")}>
@@ -33,9 +34,6 @@ export default function HeaderMain() {
               </Link>
               <Link href="/contribution" className={linkClass("/contribution")}>
                 Contribution
-              </Link>
-              <Link href="/resources" className={linkClass("/resources")}>
-                Resources
               </Link>
             </div>
             <div className="flex items-center space-x-4">
@@ -49,7 +47,7 @@ export default function HeaderMain() {
             <div className="flex justify-between items-center h-16">
               <Link href={"/"} className="flex items-center space-x-2 px-7  ">
                 <Brain className="w-8 h-8 text-blue-600" />
-                <span className="text-2xl font-bold text-gray-900">SkyMoon</span>
+                <span className="text-2xl font-bold text-gray-900">{NamePage}</span>
               </Link>
               <div className="hidden md:flex items-center space-x-8">
                 <Link href="/started" className={linkClass("/started")}>

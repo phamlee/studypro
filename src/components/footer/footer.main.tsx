@@ -1,3 +1,4 @@
+import { NamePage } from "@/constant";
 import { Brain } from "lucide-react";
 
 export default function FooterMain() {
@@ -8,7 +9,7 @@ export default function FooterMain() {
           <div className="col-span-1 md:col-span-2">
             <div className="flex items-center space-x-2 mb-4">
               <Brain className="w-8 h-8 text-blue-400" />
-              <span className="text-2xl font-bold">SkyMoon</span>
+              <span className="text-2xl font-bold">{NamePage}</span>
             </div>
             <p className="text-gray-400 mb-4 max-w-md">
               Empowering students worldwide with intelligent practice tests and personalized learning experiences.
@@ -66,7 +67,7 @@ export default function FooterMain() {
           </div>
         </div>
         <div className="border-t border-gray-800 mt-8 pt-8 text-center text-gray-400">
-          <p>&copy; 2025 StudyPro. All rights reserved. Built for student success.</p>
+          <p>&copy; 2025 {NamePage}. All rights reserved. Built for student success.</p>
         </div>
       </div>
     </footer>

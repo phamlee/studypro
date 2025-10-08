@@ -11,6 +11,13 @@ const SubjectService = {
     const lang = getLanguage();
     return APIService.request(METHOD_TYPE.GET, ApiUrl, this.getAll.name, cancelTokenHandlerObject, { lang, ...query } as Record<string, unknown>); // response type
   },
+  getPopular(): Promise<ApiResponse<Subject[]>> {
+    const lang = getLanguage();
+    return APIService.request(METHOD_TYPE.GET, ApiUrl + "/popular", this.getPopular.name, cancelTokenHandlerObject, { lang } as Record<
+      string,
+      unknown
+    >); // response type
+  },
 };
 
 const cancelTokenHandlerObject = createCancelTokenHandler(SubjectService);

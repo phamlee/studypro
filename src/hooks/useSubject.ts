@@ -16,9 +16,24 @@ const getSubject = async ({ queryKey }: QueryFunctionContext<[string, SubjectQue
   return res?.data;
 };
 
+const getPopularSubject = async () => {
+  const res: ApiResponse<Array<Subject>> = await SubjectService.getPopular();
+  return res?.data;
+};
+
 const useSubject = (query: SubjectQuery) => {
   const config = { ...HookConfig, staleTime: 1000 * 60 };
   const { data, isLoading, refetch } = useQuery([QUERY_KEY.subjects, query], getSubject, config);
+
+  return {
+    isLoading,
+    data: data || [],
+    refetch,
+  };
+};
+
+export const useSubjectPopular = () => {
+  const { data, isLoading, refetch } = useQuery([QUERY_KEY.subjectsPopular], getPopularSubject, HookConfig);
 
   return {
     isLoading,

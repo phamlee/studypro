@@ -1,7 +1,7 @@
 "use client";
 import React, { useEffect, useRef, useState } from "react";
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useSelector } from "react-redux";
 import { ReduxState } from "@/store";
 import PracticeSelection from "@/components/practice-page/practice-selection";
@@ -11,9 +11,11 @@ import { LoadingPage } from "@/components/loading";
 import HandleSignInModal from "@/components/modal/handleLimit";
 import { AxiosError } from "axios";
 import HeaderMain from "@/components/menu/client-menu";
+import { Subject } from "@/components/group/subject.group";
 
 export default function Practice() {
   const user = useSelector((state: ReduxState) => state.auth.user);
+  const template = useSelector((state: ReduxState) => state.template.data) as { subjects: Subject[] };
   const router = useRouter();
   const [start, setStart] = useState<boolean>(false);
   const [questions, setQuestions] = useState<IQuestion[] | null>(null);
@@ -21,13 +23,15 @@ export default function Practice() {
   const [submissionId, setSubmissionId] = useState<string | undefined>(undefined);
   const fetchedRef = useRef(false);
   const [showLimitModal, setShowLimitModal] = useState(false);
+  const query = useSearchParams().get("subject");
+  const subjectQuery = template.subjects.filter((sub) => sub.name === query)?.[0]?._id;
 
   useEffect(() => {
     if (!user && !fetchedRef.current) {
       fetchedRef.current = true; // mark đã fetch
       const fetchQuestions = async () => {
         try {
-          const res = await QuizService.generateExamGuest();
+          const res = await QuizService.generateExamGuest(subjectQuery);
           if (res.data?.questions?.length) {
             setQuestions(res.data.questions);
             setMin(res.data.min);

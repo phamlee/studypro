@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from "react";
 import { ArrowLeft, ArrowRight, Flag, Target, X, RefreshCw } from "lucide-react";
 import { Answer, IQuestion } from "../practice-page";
-import { capitalize } from "@/utils/utils";
+import { capitalize, shuffleArray } from "@/utils/utils";
 import QuizExamSelect from "../select/quizExam.select";
 import { Difficulty } from "@/constant";
 import CancelQuizModal from "../modal/quizCancel.modal";
@@ -42,6 +42,8 @@ export default function ExamGroup({
   const [questionStartTime, setQuestionStartTime] = useState(Date.now());
   const [showCancelModal, setShowCancelModal] = useState(false);
   // Reset question start time when question changes
+
+  const question = questions[currentQuestion];
   useEffect(() => {
     setQuestionStartTime(Date.now());
     setSelectedAnswer(null);
@@ -50,9 +52,9 @@ export default function ExamGroup({
     if (existingAnswer) {
       setSelectedAnswer(existingAnswer.selectedAnswer);
     }
+    if (!existingAnswer) question.options = shuffleArray(question.options);
   }, [currentQuestion]);
 
-  const question = questions[currentQuestion];
   const handleClearAnswer = () => {
     setSelectedAnswer(null);
     // Remove answer from answers array if it exists
@@ -138,6 +140,7 @@ export default function ExamGroup({
     // Clear state and navigate back
     // onBack();
   };
+  const options = question.options;
   return (
     <div className="bg-white rounded-2xl shadow-lg p-8 mb-8">
       <div className="flex items-start justify-between mb-6">
@@ -174,7 +177,7 @@ export default function ExamGroup({
 
       {/* Answer Options */}
       <div className="space-y-3 mb-8">
-        {question.options.map((option, index) => (
+        {options.map((option, index) => (
           <QuizExamSelect
             key={option.key}
             option={option}

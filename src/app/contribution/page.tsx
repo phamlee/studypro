@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import { ArrowLeft, Plus, Trash2, Save, Eye, Clock, CheckCircle, Brain, Download, Copy, X, HelpCircle } from "lucide-react";
 import Link from "next/link";
+import HeaderMain from "@/components/menu/client-menu";
 
 interface Question {
   id: string;
@@ -234,8 +235,8 @@ export default function QuestionContribution({ onBack, user }: QuestionContribut
             </div>
             <h2 className="text-2xl font-bold text-gray-900 mb-2">Questions Submitted!</h2>
             <p className="text-gray-600 mb-6">
-              Thank you for contributing {questions.length} question{questions.length > 1 ? "s" : ""} to StudyPro. Our team will review and add them
-              to the library soon.
+              Thank you for contributing {questions.length} question{questions.length > 1 ? "s" : ""} to SkyMoon. Our team will review and add them to
+              the library soon.
             </p>
             <div className="space-y-3">
               <button
@@ -262,46 +263,13 @@ export default function QuestionContribution({ onBack, user }: QuestionContribut
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50">
       {/* Header */}
-      <div className="bg-white shadow-sm border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 py-4">
-          <div className="flex items-center justify-between">
-            <button onClick={onBack} className="flex items-center space-x-2 text-gray-600 hover:text-gray-900 transition-colors">
-              <ArrowLeft className="w-5 h-5" />
-              <span className="font-medium">Back to Home</span>
-            </button>
-
-            <div className="flex items-center space-x-2">
-              <Brain className="w-8 h-8 text-blue-600" />
-              <Link href={"/"} className="text-2xl font-bold text-gray-900">
-                StudyPro
-              </Link>
-            </div>
-
-            <div className="flex items-center space-x-3">
-              <button
-                onClick={() => setIsPreviewMode(!isPreviewMode)}
-                className="flex items-center space-x-2 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors"
-              >
-                <Eye className="w-4 h-4" />
-                <span>{isPreviewMode ? "Edit" : "Preview"}</span>
-              </button>
-              <button
-                onClick={exportQuestions}
-                className="flex items-center space-x-2 bg-gray-100 text-gray-700 px-4 py-2 rounded-lg hover:bg-gray-200 transition-colors"
-              >
-                <Download className="w-4 h-4" />
-                <span>Export</span>
-              </button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <HeaderMain />
 
       <div className="max-w-7xl mx-auto px-4 py-8">
         {/* Page Title */}
         <div className="text-center mb-8">
           <h1 className="text-3xl font-bold text-gray-900 mb-2">Contribute Questions</h1>
-          <p className="text-gray-600">Help build the StudyPro question library by contributing high-quality questions</p>
+          <p className="text-gray-600">Help build the SkyMoon question library by contributing high-quality questions</p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">

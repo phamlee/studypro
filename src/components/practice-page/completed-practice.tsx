@@ -85,10 +85,13 @@ export default function CompletedPractice({
                   <span>View My Progress</span>
                 </Link>
               )}
-              <button className="bg-gray-600 text-white px-6 py-3 rounded-xl hover:bg-gray-700 transition-colors font-semibold flex items-center justify-center space-x-2">
+              <Link
+                href="/"
+                className="bg-gray-600 text-white px-6 py-3 rounded-xl hover:bg-gray-700 transition-colors font-semibold flex items-center justify-center space-x-2"
+              >
                 <ArrowLeft className="w-5 h-5" />
                 <span>Back to Home</span>
-              </button>
+              </Link>
             </div>
           </div>
 
@@ -100,10 +103,13 @@ export default function CompletedPractice({
                 const answer = results?.find((result) => result.questionId === question._id);
                 const keysCorrect = answer?.correctAnswer.map((ans) => ans.key) || [];
                 const isCorrect = answer?.isCorrect ?? false;
-                const selectedOptions = answer?.selected;
+                const selectedAnswerOptions = answer?.selectedAnswer;
 
                 return (
-                  <div key={question._id} className={`border ${answer?.selected.length ? "border-gray-200" : "border-orange-500"} rounded-xl p-6`}>
+                  <div
+                    key={question._id}
+                    className={`border ${answer?.selectedAnswer.length ? "border-gray-200" : "border-orange-500"} rounded-xl p-6`}
+                  >
                     <div className="flex items-start justify-between mb-4">
                       <div className="flex-1">
                         <div className="flex items-center space-x-3 mb-2">
@@ -119,7 +125,7 @@ export default function CompletedPractice({
                           >
                             {capitalize(question.level || Difficulty.easy)}
                           </span>
-                          {!answer?.selected.length && (
+                          {!answer?.selectedAnswer.length && (
                             <span className="px-2 py-1 rounded-full text-xs font-medium bg-orange-100 text-orange-800">Unanswered</span>
                           )}
                         </div>
@@ -127,7 +133,7 @@ export default function CompletedPractice({
                       </div>
                       <div className="flex items-center space-x-2">
                         <span className="text-orange-400">
-                          <Clock className="inline-block w-6 h-6 mr-1 " /> {formatTime(answer?.timeSpent || 0)}
+                          <Clock className="inline-block w-6 h-6 mr-1 " /> {formatTime(answer?.secondsSpent || 0)}
                         </span>
                         {isCorrect ? <CheckCircle className="w-6 h-6 text-green-500" /> : <XCircle className="w-6 h-6 text-red-500" />}
                       </div>
@@ -140,7 +146,7 @@ export default function CompletedPractice({
                           className={`p-3 rounded-lg border-2 ${
                             keysCorrect.includes(option.key)
                               ? "border-green-500 bg-green-50"
-                              : selectedOptions?.includes(option.key)
+                              : selectedAnswerOptions?.includes(option.key)
                               ? "border-red-500 bg-red-50"
                               : "border-gray-200 bg-gray-50"
                           }`}
@@ -148,13 +154,13 @@ export default function CompletedPractice({
                           <div className="flex items-center space-x-2">
                             <span className="text-gray-700 font-bold">{String.fromCharCode(65 + optionIndex)}.</span>
                             <span className="text-gray-900">{option.value}</span>
-                            {keysCorrect.includes(option.key) && selectedOptions?.includes(option.key) && (
+                            {keysCorrect.includes(option.key) && selectedAnswerOptions?.includes(option.key) && (
                               <CheckCircle className="w-4 h-4 text-green-500 ml-auto" />
                             )}
-                            {!selectedOptions?.includes(option.key) && keysCorrect.includes(option.key) && (
+                            {/* {!selectedAnswerOptions?.includes(option.key) && keysCorrect.includes(option.key) && (
                               <XCircle className="w-4 h-4 text-red-500 ml-auto" />
-                            )}
-                            {selectedOptions?.includes(option.key) && !keysCorrect.includes(option.key) && (
+                            )} */}
+                            {selectedAnswerOptions?.includes(option.key) && !keysCorrect.includes(option.key) && (
                               <XCircle className="w-4 h-4 text-red-500 ml-auto" />
                             )}
                           </div>

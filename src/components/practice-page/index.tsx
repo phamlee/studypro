@@ -13,6 +13,7 @@ import QuizService, { IAnswerExam } from "@/services/api/quizExam";
 import { useSelector } from "react-redux";
 import { ReduxState } from "@/store";
 import CompletedPractice from "./completed-practice";
+import { addLocalSubmission } from "@/utils/utils";
 
 export interface IQuestion {
   _id: string;
@@ -23,6 +24,8 @@ export interface IQuestion {
   level?: Difficulty;
   category?: string;
   point?: number;
+  answer?: IOptionsQuestion[];
+  explanation?: string;
 }
 
 export interface Answer {
@@ -74,6 +77,7 @@ export default function PracticeTest({ questions, min, examId }: PracticeTestPro
       }
       const answer = await QuizService.submitExamAnswerGuest(payload);
       if (answer.data?.results.length) {
+        addLocalSubmission({ ...answer.data.submission });
         setResults(answer.data.results);
         setSubmission(answer.data.submission);
       }

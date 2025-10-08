@@ -1,10 +1,12 @@
 "use client";
 import React from "react";
-import { Clock, Target, BookOpen, CheckCircle, XCircle, Zap } from "lucide-react";
+import { Clock, Target, BookOpen, CheckCircle, XCircle, Zap, ChevronsRightIcon } from "lucide-react";
 import { LoadingPage } from "../loading";
 import { useQuizUser } from "@/hooks/useQuiz";
 import { useSelector } from "react-redux";
 import { ReduxState } from "@/store";
+import { formatDate } from "@/utils/utils";
+import Link from "next/link";
 
 interface templateValue {
   _id: string;
@@ -18,9 +20,7 @@ const formatTime = (seconds: number) => {
   return `${mins.toString().padStart(2, "0")}:${secs.toString().padStart(2, "0")}`;
 };
 export default function SummaryOverview() {
-  const state = useSelector((state: ReduxState) => state);
-  const template = state.template.data as { subjects: templateValue[] };
-  if (!state.auth.user) window.location.href = "/signin";
+  const template = useSelector((state: ReduxState) => state.template.data) as { subjects: templateValue[] };
   const { data, isLoading } = useQuizUser();
   const totalPerformant = data?.subjectPerform?.reduce((sum, s) => sum + s.amount, 0) || 1;
   if (isLoading || !template?.subjects) return <LoadingPage />;
@@ -41,7 +41,7 @@ export default function SummaryOverview() {
             <Target className="w-6 h-6 text-green-600" />
             <span className="text-sm font-medium text-green-800">Average Score</span>
           </div>
-          <div className="text-3xl font-bold text-green-900">{(data?.avgScore || 0) * 100}%</div>
+          <div className="text-3xl font-bold text-green-900">{Math.floor((data?.avgScore || 0) * 100)}%</div>
         </div>
 
         <div className="bg-gradient-to-r from-purple-50 to-purple-100 p-6 rounded-xl">
@@ -109,7 +109,7 @@ export default function SummaryOverview() {
                     <div className="w-20 bg-gray-200 rounded-full h-2">
                       <div className="bg-blue-500 h-2 rounded-full" style={{ width: `${subjectAvg}%` }}></div>
                     </div>
-                    <span className="font-semibold text-gray-900 w-10">{subjectAvg}%</span>
+                    <span className="font-semibold text-gray-900 w-10">{Math.floor(subjectAvg)}%</span>
                   </div>
                 </div>
               );
@@ -128,13 +128,12 @@ export default function SummaryOverview() {
                 <div className="flex items-center space-x-3">
                   <div className={`w-3 h-3 rounded-full ${session.status === "submitted" ? "bg-green-500" : "bg-red-500"}`}></div>
                   <h4 className="font-medium text-gray-900">
-                    {session.subject.map((id) => {
-                      return (
-                        <span className="border-1 border-solid rounded-xl ml-1 p-1" key={id.name} style={{ color: id.color }}>
-                          {id.name}
-                        </span>
-                      );
-                    })}
+                    {session.subject.slice(0, 3).map((id) => (
+                      <span key={id.name} className="border border-solid rounded-xl ml-1 p-1" style={{ color: id.color }}>
+                        {id.name}
+                      </span>
+                    ))}
+                    {session.subject.length > 3 && <span className="ml-1 text-gray-500">...</span>}
                   </h4>
                   <span
                     className="border-1 border-solid rounded-full ml-1 p-2"
@@ -143,13 +142,13 @@ export default function SummaryOverview() {
                       color: session.status !== "submitted" ? "red" : "green",
                     }}
                   >
-                    {session.status !== "submitted" ? "Cancel" : "Finished"}
+                    {session.status !== "submitted" ? "Incomplete" : "Finished"}
                   </span>
                   <span className={`px-2 py-1 rounded-full text-xs font-medium $`}>{session.level.difficulty}</span>
                 </div>
                 <div className="text-right">
-                  <div className={`text-lg font-bold text-blue-600`}>{(session.totalCorrect / session.totalQuestions) * 100}%</div>
-                  <div className="text-xs text-gray-500">{new Date(session.createdAt).toLocaleString()}</div>
+                  <div className={`text-lg font-bold text-blue-600`}>{Math.floor((session.totalCorrect / session.totalQuestions) * 100)}%</div>
+                  <div className="text-xs text-gray-500">{formatDate(session.createdAt)}</div>
                 </div>
               </div>
               <div className="flex items-center justify-between text-sm text-gray-600">
@@ -164,11 +163,20 @@ export default function SummaryOverview() {
                       {session.totalCorrect}/{session.totalQuestions}
                     </span>
                   </div>
+                  <div className="flex items-center space-x-1">
+                    <Link className="text-blue-600 italic" href={`/dashboard/${session._id}`}>
+                      Read more...
+                    </Link>
+                  </div>
                 </div>
                 <div className="w-24 bg-gray-200 rounded-full h-1.5">
                   <div
                     className={`h-1.5 rounded-full ${
-                      session.totalScore >= 90 ? "bg-green-500" : session.totalScore >= 70 ? "bg-yellow-500" : "bg-red-500"
+                      (session.totalCorrect / session.totalQuestions) * 100 >= 90
+                        ? "bg-green-500"
+                        : (session.totalCorrect / session.totalQuestions) * 100 >= 70
+                        ? "bg-yellow-500"
+                        : "bg-red-500"
                     }`}
                     style={{ width: `${(session.totalCorrect / session.totalQuestions) * 100}%` }}
                   ></div>

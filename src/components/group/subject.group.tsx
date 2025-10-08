@@ -1,9 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 "use client";
-import React from "react";
+import React, { useEffect } from "react";
 import { BookOpen, ChevronRight } from "lucide-react";
 import useSubject from "@/hooks/useSubject";
 import { addOpacity } from "@/utils/utils";
+import { useSearchParams } from "next/navigation";
 export interface Subject {
   _id: string;
   name: string;
@@ -17,12 +18,20 @@ export interface Subject {
 interface SubjectGroupProps {
   selectedSubject: Subject | null;
   onclick: (subject: Subject) => void;
+  querySubject?: string;
 }
 export default function SubjectGroup({ onclick, selectedSubject }: SubjectGroupProps) {
+  const query = useSearchParams().get("subject");
   const { data: subjects, isLoading } = useSubject({});
   const handleSubjectSelect = (subject: Subject) => {
     onclick(subject);
   };
+  const subjectQuery = subjects.filter((sub) => sub.name === query)?.[0];
+
+  useEffect(() => {
+    if (subjectQuery && !selectedSubject) onclick(subjectQuery);
+  }, [subjectQuery, onclick, selectedSubject]);
+
   if (isLoading) {
     return <div>Loading...</div>;
   }

@@ -21,6 +21,7 @@ import {
   BookOpen,
   Brain,
 } from "lucide-react";
+import { NamePage } from "@/constant";
 
 interface AccountProps {
   onBack: () => void;
@@ -111,7 +112,7 @@ export default function Account({ onBack, user }: AccountProps) {
 
             <div className="flex items-center space-x-2">
               <Brain className="w-8 h-8 text-blue-600" />
-              <span className="text-2xl font-bold text-gray-900">StudyPro</span>
+              <span className="text-2xl font-bold text-gray-900">{NamePage}</span>
             </div>
           </div>
         </div>

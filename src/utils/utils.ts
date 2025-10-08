@@ -1,7 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Difficulty, ISubmission, localStorageSubmission } from "@/constant";
 import axios, { CancelTokenSource } from "axios";
+import dayjs from "dayjs";
+import relativeTime from "dayjs/plugin/relativeTime";
+import { getLanguage } from "./language";
+import { languageEnum } from "@/common/constants";
+dayjs.extend(relativeTime);
 
 const CancelToken = axios.CancelToken;
+const language = getLanguage();
 
 type CancelTokenRequestHandler = {
   cancelToken?: CancelTokenSource;
@@ -85,4 +92,72 @@ export function randomBgColor(opacity: number = 10): string {
 export function capitalize(s: string): string {
   if (!s) return "";
   return s.charAt(0).toUpperCase() + s.slice(1).toLowerCase();
+}
+export const getScoreColor = (score: number) => {
+  if (score >= 90) return "text-green-600";
+  if (score >= 70) return "text-yellow-600";
+  return "text-red-600";
+};
+export const getDifficultyColor = (difficulty: Difficulty) => {
+  switch (difficulty) {
+    case Difficulty.easy:
+      return "bg-green-100 text-green-800";
+    case Difficulty.medium:
+      return "bg-yellow-100 text-yellow-800";
+    case Difficulty.hard:
+      return "bg-red-100 text-red-800";
+    default:
+      return "bg-gray-100 text-gray-800";
+  }
+};
+export function shuffleArray<T>(array: T[]): T[] {
+  const result = [...array];
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [result[i], result[j]] = [result[j], result[i]];
+  }
+  return result;
+}
+export const formatDate = (dateString: string) => {
+  const lang = getLanguage();
+  const locale = lang === languageEnum.vi ? "vi-VN" : "en-US";
+  return new Date(dateString).toLocaleString(locale, {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+};
+
+// ⏳ Format “x ngày trước / x days ago”
+export function formatTimeAgo(date: string | Date): string {
+  const lang = getLanguage();
+  const locale = lang === languageEnum.vi ? "vi" : "en";
+  return dayjs(date).locale(locale).fromNow();
+}
+export interface LocalSubmission {
+  duration: number;
+  endTime: string;
+  status: string;
+  totalCorrect: number;
+  totalScore: number;
+  totalQuestions: number;
+}
+export function getLocalSubmission(): LocalSubmission[] | null {
+  const submissions = localStorage.getItem(localStorageSubmission);
+  if (submissions) return JSON.parse(submissions);
+  return null;
+}
+export function addLocalSubmission(newSubmission: ISubmission) {
+  const localSubmissions = localStorage.getItem(localStorageSubmission);
+  let submissions: ISubmission[] = [];
+  if (localSubmissions) {
+    submissions = JSON.parse(localSubmissions);
+  }
+  submissions.unshift(newSubmission);
+  if (submissions.length > 5) {
+    submissions = submissions.slice(0, 5);
+  }
+  localStorage.setItem(localStorageSubmission, JSON.stringify(submissions));
 }
