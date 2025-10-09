@@ -1,41 +1,11 @@
+/* eslint-disable @next/next/no-img-element */
 "use client";
 import React, { useState } from "react";
-import {
-  User,
-  Mail,
-  Lock,
-  Bell,
-  BarChart3,
-  Trophy,
-  Calendar,
-  Settings,
-  ArrowLeft,
-  Edit3,
-  Save,
-  X,
-  CheckCircle,
-  Clock,
-  Target,
-  Award,
-  TrendingUp,
-  BookOpen,
-  Brain,
-} from "lucide-react";
+import { User, Mail, Lock, BarChart3, Trophy, Settings, Edit3, Save, X, CheckCircle, Clock, Target, Award, TrendingUp, BookOpen } from "lucide-react";
 import { useSelector } from "react-redux";
 import { ReduxState } from "@/store";
-import SignHeader from "@/components/header/sign.header";
 import HomeLayout from "@/components/layout/home.layout";
 import { useRouter } from "next/navigation";
-
-interface AccountProps {
-  onBack: () => void;
-  user: {
-    name: string;
-    email: string;
-    joinDate: string;
-    avatar?: string;
-  };
-}
 
 interface UserStats {
   totalExams: number;

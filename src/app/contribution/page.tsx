@@ -60,7 +60,7 @@ const difficultyColors = {
   Hard: "bg-red-100 text-red-800 border-red-200",
 };
 
-export default function QuestionContribution({ onBack, user }: QuestionContributionProps) {
+export default function QuestionContribution({ onBack }: QuestionContributionProps) {
   const [questions, setQuestions] = useState<Question[]>([
     {
       id: "1",
@@ -110,7 +110,7 @@ export default function QuestionContribution({ onBack, user }: QuestionContribut
     }
   };
 
-  const updateQuestion = (index: number, field: keyof Question, value: any) => {
+  const updateQuestion = (index: number, field: keyof Question, value: unknown) => {
     const newQuestions = [...questions];
     newQuestions[index] = { ...newQuestions[index], [field]: value };
     setQuestions(newQuestions);
@@ -203,18 +203,19 @@ export default function QuestionContribution({ onBack, user }: QuestionContribut
     } finally {
       setIsSubmitting(false);
     }
+    setIsPreviewMode(true);
   };
 
-  const exportQuestions = () => {
-    const dataStr = JSON.stringify(questions, null, 2);
-    const dataUri = "data:application/json;charset=utf-8," + encodeURIComponent(dataStr);
-    const exportFileDefaultName = "studypro-questions.json";
+  // const exportQuestions = () => {
+  //   const dataStr = JSON.stringify(questions, null, 2);
+  //   const dataUri = "data:application/json;charset=utf-8," + encodeURIComponent(dataStr);
+  //   const exportFileDefaultName = "studypro-questions.json";
 
-    const linkElement = document.createElement("a");
-    linkElement.setAttribute("href", dataUri);
-    linkElement.setAttribute("download", exportFileDefaultName);
-    linkElement.click();
-  };
+  //   const linkElement = document.createElement("a");
+  //   linkElement.setAttribute("href", dataUri);
+  //   linkElement.setAttribute("download", exportFileDefaultName);
+  //   linkElement.click();
+  // };
 
   const duplicateQuestion = (index: number) => {
     const questionToDuplicate = { ...questions[index], id: Date.now().toString() };

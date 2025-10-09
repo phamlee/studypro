@@ -1,8 +1,7 @@
 "use client";
 import React from "react";
 import { Trophy, CheckCircle } from "lucide-react";
-import Link from "next/link";
-export default function HandleSignInModal({ setShowAttemptLimitModal }: { setShowAttemptLimitModal: React.Dispatch<React.SetStateAction<boolean>> }) {
+export default function HandleSignInModal({}: { setShowAttemptLimitModal: React.Dispatch<React.SetStateAction<boolean>> }) {
   return (
     <div className="fixed inset-0 bg-[#c998844d] bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-white rounded-2xl shadow-xl max-w-md w-full p-8 text-center">

@@ -46,7 +46,7 @@ export default function Practice() {
       };
       fetchQuestions();
     }
-  }, [user]);
+  }, [user, subjectQuery]);
 
   function onBack() {
     router.push("/");

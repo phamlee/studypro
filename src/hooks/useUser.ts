@@ -1,6 +1,6 @@
 import { useQuery } from "react-query";
 import { QUERY_KEY } from "@/common/query-key";
-import { useAppDispatch } from "./hooks";
+// import { useAppDispatch } from "./hooks";
 
 const getUser = async () => {
   //   const res = await api.get("/me");
@@ -8,7 +8,7 @@ const getUser = async () => {
 };
 
 const useUser = () => {
-  const dispatch = useAppDispatch();
+  // const dispatch = useAppDispatch();
 
   const { data, isLoading, error } = useQuery([QUERY_KEY.user], getUser, {
     // onSuccess: (user) => dispatch(setUser(user)),
