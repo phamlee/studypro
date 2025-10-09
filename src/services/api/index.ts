@@ -122,7 +122,9 @@ export default class APIService {
 
 export function getAxiosErrorMessage(err: unknown): string {
   if (isAxiosError(err)) {
-    return err.response?.data?.message || err.message;
+    const errShow = err.response?.data?.message || err.message;
+    if (typeof errShow !== "string") return "Server err";
+    return errShow;
   }
   if (err instanceof Error) {
     return err.message;

@@ -9,6 +9,7 @@ import SingInForm from "@/components/formdata/signin.form";
 import { useRouter } from "next/navigation";
 import { ReduxState } from "@/store";
 import { LoadingIcon } from "@/components/loading";
+import { AxiosError } from "axios";
 
 export default function SignIn() {
   const [isLoading, setIsLoading] = useState(false);
@@ -47,7 +48,11 @@ export default function SignIn() {
       }
       router.push("/dashboard");
     } catch (error) {
-      console.log("🚀 ~ onSignIn ~ error:", error);
+      const message = error as AxiosError<{ message: string }>;
+      if (message.response?.data?.message === "User.not.verify") {
+        router.push(`/verify?username=${username}`);
+      }
+      router.refresh();
     }
   };
 

@@ -1,7 +1,6 @@
 "use client";
 import React, { useState } from "react";
-import { ArrowLeft, Plus, Trash2, Save, Eye, Clock, CheckCircle, Brain, Download, Copy, X, HelpCircle } from "lucide-react";
-import Link from "next/link";
+import { Plus, Trash2, Save, Clock, CheckCircle, Copy, X, HelpCircle } from "lucide-react";
 import HeaderMain from "@/components/menu/client-menu";
 
 interface Question {
@@ -399,7 +398,7 @@ export default function QuestionContribution({ onBack, user }: QuestionContribut
               </div>
             ) : (
               /* Edit Mode */
-              <div className="bg-white rounded-2xl shadow-lg p-8">
+              <div className="bg-white rounded-2xl shadow-lg p-8 text-black">
                 <div className="flex items-center justify-between mb-6">
                   <h2 className="text-2xl font-bold text-gray-900">
                     Question {activeQuestion + 1} of {questions.length}

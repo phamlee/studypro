@@ -6,6 +6,10 @@ export interface LoginPayload {
   username: string;
   password: string;
 }
+export interface VerifyPayload {
+  email: string;
+  code: string;
+}
 export interface SignupPayload {
   email: string;
   password: string;
@@ -42,6 +46,24 @@ const UserService = {
 
   logOut() {
     return APIService.request(METHOD_TYPE.POST, authApiUrl + "/logout", this.logOut.name, cancelTokenHandlerObject);
+  },
+  verify(payload: VerifyPayload): Promise<ApiResponse<UserData>> {
+    return APIService.request<
+      string, // name type
+      Record<string, unknown>, // query type
+      VerifyPayload, // body type
+      ApiResponse<UserData>
+    >(METHOD_TYPE.POST, authApiUrl + "/verify", this.verify.name, cancelTokenHandlerObject, {}, payload); // response type
+  },
+  resendCode(username: string): Promise<ApiResponse<UserData>> {
+    return APIService.request(
+      METHOD_TYPE.PUT,
+      userApi + `/resendCode/${username}`,
+      this.resendCode.name,
+      cancelTokenHandlerObject,
+      undefined,
+      undefined,
+    );
   },
 };
 

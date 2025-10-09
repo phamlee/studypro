@@ -27,7 +27,7 @@ RUN pnpm run build
 # ============================
 # Stage 2: Production
 # ============================
-FROM node:22-alpine AS runner
+FROM node:22.8.0-alpine3.18 AS runner
 
 WORKDIR /usr/src/app
 

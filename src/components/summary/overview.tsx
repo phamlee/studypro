@@ -1,6 +1,6 @@
 "use client";
 import React from "react";
-import { Clock, Target, BookOpen, CheckCircle, XCircle, Zap, ChevronsRightIcon } from "lucide-react";
+import { Clock, Target, BookOpen, CheckCircle, XCircle, Zap } from "lucide-react";
 import { LoadingPage } from "../loading";
 import { useQuizUser } from "@/hooks/useQuiz";
 import { useSelector } from "react-redux";
@@ -122,7 +122,7 @@ export default function SummaryOverview() {
       <div className="bg-gray-50 p-6 rounded-xl">
         <h3 className="text-lg font-semibold text-gray-900 mb-4">Last Submissions</h3>
         <div className="space-y-4">
-          {data?.lastExams.map((session) => (
+          {data?.lastExams?.map((session) => (
             <div key={session._id} className="bg-white p-4 rounded-lg border border-gray-200">
               <div className="flex items-center justify-between mb-2">
                 <div className="flex items-center space-x-3">

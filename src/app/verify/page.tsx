@@ -1,6 +1,6 @@
 "use client";
 import React, { useState, useRef, useEffect } from "react";
-import { Mail, CheckCircle, RefreshCw } from "lucide-react";
+import { Mail, CheckCircle, RefreshCw, UserX2Icon } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
 import UserService from "@/services/api/auth.api";
 import SignHeader from "@/components/header/sign.header";
@@ -12,6 +12,7 @@ function Content() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const token = searchParams.get("token");
+  const username = searchParams.get("username");
 
   const [code, setCode] = useState(["", "", "", "", "", ""]);
   const [isLoading, setIsLoading] = useState(false);
@@ -77,8 +78,16 @@ function Content() {
   };
 
   const handleKeyDown = (index: number, e: React.KeyboardEvent) => {
-    if (e.key === "Backspace" && !code[index] && index > 0) {
-      inputRefs.current[index - 1]?.focus();
+    if (e.key === "Backspace") {
+      if (code[index]) {
+        // Xóa ô hiện tại
+        const newCode = [...code];
+        newCode[index] = "";
+        setCode(newCode);
+      } else if (index > 0) {
+        // Quay lại ô trước
+        inputRefs.current[index - 1]?.focus();
+      }
     }
   };
 
@@ -114,30 +123,34 @@ function Content() {
     setIsLoading(true);
     setError("");
 
+    if (!username) {
+      setError("Invalid User name. Please sign in.");
+      return false;
+    }
     try {
       // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 2000));
-
-      // Mock verification - accept any code for demo
-      if (codeString === "123456" || codeString.length === 6) {
-        setIsVerified(true);
-      } else {
-        setError("Invalid verification code. Please try again.");
+      const signin = await UserService.verify({ email: username, code: codeString });
+      if (!signin) return;
+      if (signin.data) {
+        dispatch(setUser(signin?.data));
       }
-    } catch (err) {
+      setIsVerified(true);
+    } catch {
       setError("Verification failed. Please try again.");
-    } finally {
-      setIsLoading(false);
     }
+    setIsLoading(false);
   };
 
   const handleResendCode = async () => {
     setIsResending(true);
     setError("");
-
+    if (!username) {
+      setError("Invalid User name. Please sign in.");
+      return false;
+    }
     try {
       // Simulate API call
-      await new Promise((resolve) => setTimeout(resolve, 1000));
+      await UserService.resendCode(username);
       setTimeLeft(300); // Reset timer
       setCode(["", "", "", "", "", ""]); // Clear code
       inputRefs.current[0]?.focus(); // Focus first input
@@ -148,20 +161,63 @@ function Content() {
     }
   };
 
-  if (isVerified) {
+  if (isVerified || !username) {
     return (
       <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
         <div className="max-w-md w-full text-center">
-          <div className="bg-white rounded-2xl shadow-lg p-8">
-            <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
-              <CheckCircle className="w-10 h-10 text-green-600" />
+          {username ? (
+            <div className="bg-white rounded-2xl shadow-lg p-8">
+              <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle className="w-10 h-10 text-green-600" />
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Verification Successful!</h2>
+              <p className="text-gray-600 mb-6">Your email has been verified successfully.</p>
+              <div className="">
+                <div className="rounded mx-auto flex gap-2 flex-row-reverse">
+                  <button
+                    onClick={() => router.replace("dashboard")}
+                    type="submit"
+                    className="animate-bounce w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed "
+                  >
+                    Dashboard
+                  </button>
+                  <button
+                    onClick={() => router.replace("/")}
+                    type="submit"
+                    className="animate-bounce w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed "
+                  >
+                    Home
+                  </button>
+                </div>
+              </div>
             </div>
-            <h2 className="text-2xl font-bold text-gray-900 mb-2">Verification Successful!</h2>
-            <p className="text-gray-600 mb-6">Your email has been verified successfully.</p>
-            <div className="animate-pulse">
-              <div className="w-8 h-1 bg-blue-600 rounded mx-auto"></div>
+          ) : (
+            <div className="bg-white rounded-2xl shadow-lg p-8">
+              <div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-6">
+                <UserX2Icon className="w-10 h-10 text-red-600" />
+              </div>
+              <h2 className="text-2xl font-bold text-gray-900 mb-2">Register now!</h2>
+              <p className="text-gray-600 mb-6">Your email not register in app.</p>
+              <div className="">
+                <div className="rounded mx-auto flex gap-2 flex-row-reverse">
+                  <button
+                    onClick={() => router.replace("signup")}
+                    type="submit"
+                    className="animate-bounce w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed "
+                  >
+                    Register
+                  </button>
+                  <button
+                    onClick={() => router.replace("/")}
+                    type="submit"
+                    className="animate-bounce w-full bg-blue-600 text-white py-3 px-4 rounded-lg hover:bg-blue-700 focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 transition-colors font-semibold disabled:opacity-50 disabled:cursor-not-allowed "
+                  >
+                    Home
+                  </button>
+                </div>
+              </div>
             </div>
-          </div>
+          )}
         </div>
       </div>
     );
@@ -173,7 +229,6 @@ function Content() {
         {/* Header */}
         <SignHeader backLink="/signin" />
 
-        {/* Verification Form */}
         <div className="bg-white rounded-2xl shadow-lg p-8">
           <form
             onSubmit={(e) => {
@@ -184,12 +239,15 @@ function Content() {
             {error && <div className="bg-red-50 border border-red-200 text-red-700 px-4 py-3 rounded-lg mb-6">{error}</div>}
 
             {/* Code Input */}
-            <div className="mb-6">
+            <div className="mb-6 text-black">
               <label className="block text-sm font-medium text-gray-700 mb-4 text-center">Enter Verification Code</label>
               <div className="flex justify-center space-x-3" onPaste={handlePaste}>
                 {code.map((digit, index) => (
                   <input
                     key={index}
+                    ref={(el) => {
+                      inputRefs.current[index] = el;
+                    }}
                     type="text"
                     inputMode="numeric"
                     maxLength={1}
@@ -254,8 +312,6 @@ function Content() {
             {timeLeft > 240 && <p className="text-xs text-gray-500 mt-2">You can resend the code in {formatTime(timeLeft - 240)}</p>}
           </div>
         </div>
-
-        {/* Help Section */}
         <div className="bg-white rounded-2xl shadow-lg p-6">
           <h3 className="text-lg font-semibold text-gray-900 mb-3">Need Help?</h3>
           <div className="space-y-2 text-sm text-gray-600">
