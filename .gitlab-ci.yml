@@ -1,0 +1,60 @@
+image: node:18-bullseye
+
+stages:
+  - build
+  - deploy
+
+variables:
+  NODE_ENV: $NODE_ENV
+  NEXT_PUBLIC_APP_API: $NEXT_PUBLIC_APP_API
+  PORT: $PORT
+
+cache:
+  key: ${CI_COMMIT_REF_SLUG}
+  paths:
+    - .pnpm-store
+
+# ---------------- BUILD ----------------
+build:
+  stage: build
+  script:
+    - corepack enable
+    - corepack prepare pnpm@9.12.0 --activate
+    - pnpm install --frozen-lockfile
+    - pnpm run build
+    - pnpm prune --prod
+    - tar czf nextjs.tar.gz .next node_modules package.json pnpm-lock.yaml next.config.js public
+  artifacts:
+    paths:
+      - nextjs.tar.gz
+    expire_in: 1h
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
+
+# ---------------- DEPLOY ----------------
+deploy:
+  stage: deploy
+  before_script:
+    - 'which ssh-agent || (apt-get update -y && apt-get install -y openssh-client rsync)'
+    - eval $(ssh-agent -s)
+    - echo "$SSH_PRIVATE_KEY" | tr -d '\r' | ssh-add -
+    - mkdir -p ~/.ssh
+    - chmod 700 ~/.ssh
+    - ssh-keyscan -H $VPS_HOST >> ~/.ssh/known_hosts
+  script:
+    - echo "🚀 Deploying to $VPS_HOST ..."
+    - rsync -avz nextjs.tar.gz $VPS_USER@$VPS_HOST:/root/workspace/study-pro/
+    - ssh $VPS_USER@$VPS_HOST "
+        cd /root/workspace/study-pro &&
+        tar xzf nextjs.tar.gz &&
+        echo 'Building and restarting Docker containers...' &&
+        docker compose down &&
+        docker compose up -d --build
+      "
+  environment:
+    name: production
+    url: https://$VPS_HOST
+  dependencies:
+    - build
+  rules:
+    - if: '$CI_COMMIT_BRANCH == "main"'
