@@ -1,13 +1,23 @@
-version: "3.8"
+version: "3.9"
 
 services:
-  next-app:
-    build: .
-    container_name: next-app
-    restart: unless-stopped
+  nextjs:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: nextjs_app
+    restart: always
     ports:
-      - "3000:3000"
+      - "3001:3001"
+    env_file:
+      - .env
     environment:
-      - NEXT_PUBLIC_APP_API=http://localhost:3456
-    volumes:
-      - .:/usr/src/app
+      NODE_ENV: production
+      PORT: 3001
+      NEXT_PUBLIC_APP_API: https://api.studypro.io.vn
+    networks:
+      - app_network
+
+networks:
+  app_network:
+    driver: bridge

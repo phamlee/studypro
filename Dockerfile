@@ -1,54 +1,35 @@
-# ============================
-# Stage 1: Build
-# ============================
-FROM node:22-alpine AS builder
+# -------- 1️⃣ Build stage --------
+FROM node:lts-alpine AS builder
 
-WORKDIR /usr/src/app
+WORKDIR /app
 
-# Cài thêm gói cần thiết
-RUN apk add --no-cache libc6-compat
+# Copy package files
+COPY package*.json ./
 
-# Copy package và cài pnpm
-COPY package*.json pnpm-lock.yaml ./
-RUN corepack enable && corepack prepare pnpm@9.12.0 --activate
+# Cài dependencies để build
+RUN npm ci
 
-# Cài dependencies
-RUN pnpm install --frozen-lockfile
-
-# Copy toàn bộ source code
+# Copy toàn bộ project
 COPY . .
 
-# Thiết lập biến môi trường build-time (NEXT_PUBLIC_* sẽ được embed vào bundle)
-ENV NEXT_PUBLIC_APP_API="http://localhost:3456"
+# Build Next.js app
+RUN npm run build
 
-# Build Next.js ở chế độ production
-RUN pnpm run build
+# -------- 2️⃣ Run stage --------
+FROM node:22-slim AS runner
 
-# ============================
-# Stage 2: Production
-# ============================
-FROM node:22.8.0-alpine3.18 AS runner
-
-WORKDIR /usr/src/app
-
-# Tạo user an toàn
-RUN addgroup -S appgroup && adduser -S appuser -G appgroup
+WORKDIR /app
 
 ENV NODE_ENV=production
+ENV PORT=3001
 
-# Copy từ builder
-COPY --from=builder /usr/src/app/public ./public
-COPY --from=builder /usr/src/app/.next ./.next
-COPY --from=builder /usr/src/app/node_modules ./node_modules
-COPY --from=builder /usr/src/app/package.json ./package.json
+# Copy file cần thiết
+COPY --from=builder /app/package*.json ./
+COPY --from=builder /app/.next ./.next
+COPY --from=builder /app/public ./public
 
-# Thiết lập lại biến môi trường runtime (vẫn có thể override bằng docker run --env)
-ENV NEXT_PUBLIC_APP_API="http://localhost:3456"
+RUN npm ci --omit=dev
 
-# Expose cổng Next.js (mặc định 3000)
-EXPOSE 3000
+EXPOSE 3001
 
-USER appuser
-
-# Start Next.js server
-CMD ["pnpm", "start"]
+CMD ["npm", "start"]
