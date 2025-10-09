@@ -36,7 +36,7 @@ build:
 deploy:
   stage: deploy
   before_script:
-    - apt-get update -y && apt-get install -y openssh-client rsync'
+    - apt-get update -y && apt-get install -y openssh-client rsync
     - eval $(ssh-agent -s)
     - mkdir -p ~/.ssh
     - chmod 700 ~/.ssh
