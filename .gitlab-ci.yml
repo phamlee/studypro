@@ -23,7 +23,8 @@ build:
     - pnpm install --frozen-lockfile
     - pnpm run build
     - pnpm prune --prod
-    - tar czf nextjs.tar.gz .next node_modules package.json pnpm-lock.yaml next.config.js public
+    - tar czf nextjs.tar.gz .next node_modules package.json pnpm-lock.yaml public next.config.*
+
   artifacts:
     paths:
       - nextjs.tar.gz
