@@ -23,7 +23,7 @@ build:
     - pnpm install --frozen-lockfile
     - pnpm run build
     - pnpm prune --prod
-    - tar czf nextjs.tar.gz .next node_modules package.json pnpm-lock.yaml public next.config.*
+    - tar czf nextjs.tar.gz .next node_modules start.json package.json pnpm-lock.yaml public next.config.*
 
   artifacts:
     paths:
@@ -51,8 +51,7 @@ deploy:
         cd /root/workspace/study-pro &&
         tar xzf nextjs.tar.gz &&
         echo 'Building and restarting Docker containers...' &&
-        docker compose down &&
-        docker compose up -d --build
+       pm2 startOrReload start.json --env production
       "
   environment:
     name: production

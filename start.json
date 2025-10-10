@@ -1,0 +1,20 @@
+{
+    "apps": [
+        {
+            "name": "nextjs",
+            "script": "node_modules/next/dist/bin/next",
+            "args": "start -p 3001",
+            "cwd": "/root/workspace/study-pro",
+            "env": {
+                "NODE_ENV": "production"
+            },
+            "exec_mode": "cluster",
+            "instances": "max",
+            "error_file": "error.log",
+            "out_file": "out.log",
+            "merge_logs": true,
+            "log_date_format": "YYYY-MM-DD HH:mm Z",
+            "max_memory_restart": "512M"
+        }
+    ]
+}
