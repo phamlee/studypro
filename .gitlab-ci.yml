@@ -20,8 +20,9 @@ build:
   script:
     - corepack enable
     - corepack prepare pnpm@9.12.0 --activate
+    - echo "NEXT_PUBLIC_APP_API=${NEXT_PUBLIC_APP_API}" > .env
+    - cat .env
     - pnpm install --frozen-lockfile
-    - echo "NEXT_PUBLIC_APP_API = $NEXT_PUBLIC_APP_API"
     - pnpm run build
     - pnpm prune --prod
     - tar czf nextjs.tar.gz .next node_modules start.json package.json pnpm-lock.yaml public next.config.*
