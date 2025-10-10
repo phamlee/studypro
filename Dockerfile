@@ -1,35 +1,39 @@
 # -------- 1️⃣ Build stage --------
-FROM node:lts-alpine AS builder
+FROM node:18-bullseye AS builder
 
 WORKDIR /app
 
 # Copy package files
-COPY package*.json ./
+COPY package.json pnpm-lock.yaml ./
 
-# Cài dependencies để build
-RUN npm ci
+# Cài pnpm và dependencies
+RUN corepack enable && corepack prepare pnpm@9.12.0 --activate
+RUN pnpm install --frozen-lockfile
 
 # Copy toàn bộ project
 COPY . .
 
 # Build Next.js app
-RUN npm run build
+RUN pnpm build
 
 # -------- 2️⃣ Run stage --------
-FROM node:22-slim AS runner
+FROM node:18-slim AS runner
 
 WORKDIR /app
 
 ENV NODE_ENV=production
 ENV PORT=3001
+ENV NODE_OPTIONS=--max-old-space-size=2048
 
-# Copy file cần thiết
-COPY --from=builder /app/package*.json ./
+# Copy chỉ những gì cần thiết từ builder
+COPY --from=builder /app/package.json ./package.json
+COPY --from=builder /app/pnpm-lock.yaml ./pnpm-lock.yaml
 COPY --from=builder /app/.next ./.next
 COPY --from=builder /app/public ./public
+COPY --from=builder /app/node_modules ./node_modules
 
-RUN npm ci --omit=dev
-
+# Expose cổng
 EXPOSE 3001
 
-CMD ["npm", "start"]
+# Lệnh khởi chạy
+CMD ["pnpm", "start"]
