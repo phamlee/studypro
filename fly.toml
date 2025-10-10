@@ -1,0 +1,19 @@
+app = "studypro"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3001"
+  NODE_ENV = "production"
+  NEXT_PUBLIC_APP_API = "https://api.studypro.io.vn"
+
+[[services]]
+  internal_port = 3001
+  protocol = "tcp"
+  [[services.ports]]
+    handlers = ["http"]
+    port = 80
+  [[services.ports]]
+    handlers = ["tls", "http"]
+    port = 443
